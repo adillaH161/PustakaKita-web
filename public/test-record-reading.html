@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Recording Reading Activity</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .container {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        button {
+            background: #2e8b57;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #1e5a3f;
+        }
+        pre {
+            background: #000;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        .error {
+            color: #c41e3a;
+        }
+        .success {
+            color: #2e8b57;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Test recordReading Endpoint</h1>
+        <p>Gunakan form di bawah untuk test apakah reading history sedang direkam dengan benar</p>
+        
+        <div>
+            <label>Book ID: <input type="number" id="bukuId" value="1" min="1"></label>
+            <label>Page: <input type="number" id="page" value="1" min="1" max="3"></label>
+            <button onclick="testRecording()">Test Record Reading</button>
+        </div>
+        
+        <hr>
+        
+        <h3>Console Output:</h3>
+        <pre id="output"></pre>
+        
+        <h3>Debug Info:</h3>
+        <pre id="debugInfo"></pre>
+    </div>
+
+    <script>
+        // Function to append to output
+        function log(message, type = 'normal') {
+            const output = document.getElementById('output');
+            const timestamp = new Date().toLocaleTimeString();
+            const color = type === 'error' ? '#c41e3a' : (type === 'success' ? '#2e8b57' : '#000');
+            output.innerHTML += `<span style="color: ${color}">[${timestamp}] ${message}</span>\n`;
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function displayDebugInfo() {
+            const info = {
+                'CSRF Token Found': !!document.querySelector('meta[name="csrf-token"]'),
+                'CSRF Token': document.querySelector('meta[name="csrf-token"]')?.content?.substring(0, 20) + '...',
+                'User Agent': navigator.userAgent.substring(0, 50),
+                'Current URL': window.location.href
+            };
+            
+            const debugEl = document.getElementById('debugInfo');
+            debugEl.textContent = JSON.stringify(info, null, 2);
+        }
+
+        async function testRecording() {
+            const bukuId = document.getElementById('bukuId').value;
+            const page = document.getElementById('page').value;
+            const token = document.querySelector('meta[name="csrf-token"]')?.content;
+            
+            log('=== Testing recordReading ===', 'normal');
+            log(`Book ID: ${bukuId}`, 'normal');
+            log(`Page: ${page}`, 'normal');
+            log(`CSRF Token: ${token ? token.substring(0, 20) + '...' : 'NOT FOUND'}`, token ? 'normal' : 'error');
+            
+            if (!token) {
+                log('❌ CSRF token not found! Cannot proceed.', 'error');
+                return;
+            }
+            
+            // Build API URL correctly for subfolder installations
+            const currentPath = window.location.pathname;
+            const basePath = currentPath.split('/').slice(0, -1).join('/'); // Remove filename
+            const apiUrl = window.location.origin + basePath + '/api/buku/' + bukuId + '/record-reading';
+            log(`API URL: ${apiUrl}`, 'normal');
+            
+            try {
+                log('Sending POST request...', 'normal');
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': token,
+                    },
+                    body: JSON.stringify({ page: page })
+                });
+                
+                log(`Response Status: ${response.status} ${response.statusText}`, response.ok ? 'success' : 'error');
+                
+                const data = await response.json();
+                log(`Response Body: ${JSON.stringify(data, null, 2)}`, data.success ? 'success' : 'error');
+                
+                if (data.success) {
+                    log('✓ Recording successful!', 'success');
+                } else {
+                    log(`⚠ Recording failed: ${data.message}`, 'error');
+                }
+            } catch (error) {
+                log(`❌ Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Initialize
+        displayDebugInfo();
+        log('Page loaded. Ready to test.', 'success');
+    </script>
+</body>
+</html>

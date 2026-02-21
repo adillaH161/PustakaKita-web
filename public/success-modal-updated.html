@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>✅ Success Modal - Updated!</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2e8b57 0%, #1e5a3f 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: bounce 0.6s ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        h1 {
+            color: #2e8b57;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+        .demo {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border: 3px solid #4caf50;
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .demo-icon {
+            font-size: 64px;
+            color: #2e7d32;
+            margin-bottom: 20px;
+        }
+        .demo-title {
+            font-size: 28px;
+            color: #1b5e20;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .demo-subtitle {
+            color: #2e7d32;
+            margin-bottom: 20px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        .demo-box {
+            color: #1b5e20;
+            font-size: 14px;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+            line-height: 1.6;
+        }
+        .demo-box strong {
+            display: block;
+            margin-bottom: 8px;
+        }
+        .demo-button {
+            padding: 14px 40px;
+            border: none;
+            border-radius: 8px;
+            background: #2e7d32;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+        .demo-button:hover {
+            background: #1b5e20;
+            transform: scale(1.05);
+        }
+        .features {
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .feature:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .feature-icon {
+            font-size: 2em;
+            margin-right: 20px;
+            min-width: 50px;
+            text-align: center;
+            color: #2e8b57;
+        }
+        .feature-content h3 {
+            color: #2e8b57;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        .feature-content p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        a, button {
+            flex: 1;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+            min-height: 50px;
+        }
+        .btn-primary {
+            background: #2e8b57;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #237d42;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(46, 139, 87, 0.3);
+        }
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            border: 2px solid #ddd;
+        }
+        .btn-secondary:hover {
+            background: #e0e0e0;
+            border-color: #999;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="icon">✅</div>
+        <h1>Modal Peminjaman - Updated!</h1>
+        <p class="subtitle">Success modal sekarang menampilkan "BERHASIL" dengan warna hijau yang menonjol</p>
+    </div>
+    
+    <div class="demo">
+        <div class="demo-icon">✓</div>
+        <h2 class="demo-title">BERHASIL!</h2>
+        <p class="demo-subtitle">Permintaan peminjaman Anda telah dikirim</p>
+        <div class="demo-box">
+            <strong>✓ Permintaan berhasil disimpan</strong>
+            <span>Silakan tunggu konfirmasi dari petugas perpustakaan. Buku akan siap diambil dalam waktu singkat.</span>
+        </div>
+        <button class="demo-button">✓ Tutup</button>
+    </div>
+    
+    <div class="features">
+        <h2 style="margin-bottom: 20px; color: #2e8b57;">🎨 Update Yang Dilakukan:</h2>
+        
+        <div class="feature">
+            <div class="feature-icon">🟢</div>
+            <div class="feature-content">
+                <h3>Warna Hijau Menonjol</h3>
+                <p>Background menggunakan gradient hijau (#e8f5e9 → #c8e6c9) dengan border tebal berwarna hijau (#4caf50) untuk tampilan yang eye-catching.</p>
+            </div>
+        </div>
+        
+        <div class="feature">
+            <div class="feature-icon">✓</div>
+            <div class="feature-content">
+                <h3>Text "BERHASIL!" Lebih Besar</h3>
+                <p>Font size ditingkatkan dari 22px menjadi 28px dengan font-weight 700 dan warna hijau tua (#1b5e20) agar lebih menonjol dan jelas.</p>
+            </div>
+        </div>
+        
+        <div class="feature">
+            <div class="feature-icon">📦</div>
+            <div class="feature-content">
+                <h3>Icon Lebih Besar</h3>
+                <p>Icon check circle ditingkatkan dari 48px menjadi 64px dengan animasi bounce untuk perhatian yang lebih besar.</p>
+            </div>
+        </div>
+        
+        <div class="feature">
+            <div class="feature-icon">🎯</div>
+            <div class="feature-content">
+                <h3>Button Interaktif</h3>
+                <p>Button tutup dengan background hijau tua (#2e7d32), dengan hover effect yang membuat button scale up untuk feedback yang lebih baik.</p>
+            </div>
+        </div>
+        
+        <div class="feature">
+            <div class="feature-icon">📱</div>
+            <div class="feature-content">
+                <h3>Pesan Info Yang Jelas</h3>
+                <p>Menambahkan box info dengan background putih transparan, icon check, dan teks yang menjelaskan apa yang terjadi selanjutnya.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div style="background: #f0f9ff; border-left: 4px solid #2196f3; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
+        <strong style="color: #0d47a1;">ℹ️ Halaman Yang Diupdate:</strong><br>
+        <span style="color: #1565c0;">
+        • resources/views/buku/detail.blade.php<br>
+        • resources/views/kategori/buku.blade.php
+        </span>
+    </div>
+    
+    <div class="buttons">
+        <a href="/aplikasi-digital/public/index" class="btn-primary">📚 Coba Sekarang</a>
+        <a href="/aplikasi-digital/public/buku" class="btn-secondary">📖 Lihat Koleksi</a>
+    </div>
+</div>
+</body>
+</html>

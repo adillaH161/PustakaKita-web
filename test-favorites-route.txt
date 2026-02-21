@@ -1,0 +1,12 @@
+<?php
+
+use Illuminate\Support\Facades\Session;
+
+// This will be called from routes or you can manually add to session
+// Mari kita buat route helper untuk testing
+
+Route::get('/test-favorite', function() {
+    // Add books 1, 2, 3, 4 to favorite
+    session(['favorite_books' => [1, 2, 3, 4]]);
+    return redirect()->route('buku.favorit');
+});

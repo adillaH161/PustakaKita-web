@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Peminjaman API - Debugging</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; border-bottom: 3px solid #2e8b57; padding-bottom: 10px; }
+        .section { margin: 25px 0; }
+        .section-title { font-weight: bold; color: #2e8b57; font-size: 16px; margin-bottom: 10px; }
+        input, button { padding: 10px; margin: 5px 0; font-size: 14px; }
+        input { width: 100%; border: 1px solid #ddd; border-radius: 4px; }
+        button { background: #2e8b57; color: white; border: none; border-radius: 4px; cursor: pointer; width: 100%; }
+        button:hover { background: #1b5e20; }
+        .result { background: #f9f9f9; border-left: 4px solid #2e8b57; padding: 15px; margin: 15px 0; border-radius: 4px; font-family: monospace; font-size: 12px; max-height: 300px; overflow-y: auto; }
+        .error { border-left-color: #ef5350; background: #ffebee; }
+        .success { border-left-color: #4caf50; background: #e8f5e9; }
+        .info { color: #666; font-size: 13px; margin: 5px 0; }
+        label { display: block; margin-top: 10px; font-weight: bold; color: #333; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🔍 Peminjaman API - Debugging Tool</h1>
+    
+    <div class="section">
+        <div class="section-title">Setup Credentials</div>
+        
+        <label>User ID (default: 29)</label>
+        <input type="number" id="userId" value="29" placeholder="User ID">
+        
+        <label>Book ID (default: 1)</label>
+        <input type="number" id="bookId" value="1" placeholder="Book ID">
+        
+        <label>Durasi (hari) (default: 14)</label>
+        <input type="number" id="durasi" value="14" min="1" max="90" placeholder="Durasi">
+        
+        <div class="info">
+            ℹ️ Base URL akan auto-detect dari current location
+        </div>
+    </div>
+    
+    <div class="section">
+        <div class="section-title">Test Actions</div>
+        
+        <button onclick="testPinjam()">📤 Test Peminjaman API</button>
+        <button onclick="testCsrfToken()">🔐 Test CSRF Token</button>
+        <button onclick="testDatabaseConnection()">🗄️ Test Database</button>
+        <button onclick="clearResults()">🧹 Clear Results</button>
+    </div>
+    
+    <div class="section">
+        <div class="section-title">Response</div>
+        <div id="result" class="result" style="display: none;"></div>
+    </div>
+</div>
+
+<script>
+const baseUrl = window.location.origin + '/aplikasi-digital/public';
+
+function showResult(title, content, isError = false) {
+    const resultDiv = document.getElementById('result');
+    resultDiv.style.display = 'block';
+    resultDiv.className = 'result ' + (isError ? 'error' : 'success');
+    
+    let html = `<strong>${title}</strong>\n\n`;
+    if (typeof content === 'object') {
+        html += JSON.stringify(content, null, 2);
+    } else {
+        html += content;
+    }
+    
+    resultDiv.innerHTML = html.replace(/\n/g, '<br>').replace(/ /g, '&nbsp;');
+}
+
+function clearResults() {
+    document.getElementById('result').style.display = 'none';
+}
+
+async function testPinjam() {
+    const userId = document.getElementById('userId').value;
+    const bookId = document.getElementById('bookId').value;
+    const durasi = document.getElementById('durasi').value;
+    
+    showResult('🔄 Testing Peminjaman...', 'Loading...');
+    
+    try {
+        // Get CSRF token
+        const tokenRes = await fetch(baseUrl + '/csrf-token');
+        const tokenData = await tokenRes.json();
+        const csrfToken = tokenData.token;
+        
+        console.log('CSRF Token obtained:', csrfToken.substring(0, 20) + '...');
+        
+        // Make peminjaman request
+        const response = await fetch(baseUrl + `/buku/${bookId}/pinjam`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': csrfToken,
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({ durasi: parseInt(durasi) })
+        });
+        
+        console.log('Response Status:', response.status);
+        console.log('Response Headers:', [...response.headers.entries()]);
+        
+        const text = await response.text();
+        console.log('Response Text:', text);
+        
+        let data;
+        try {
+            data = JSON.parse(text);
+        } catch (e) {
+            showResult('❌ API Response Error', `Server returned invalid JSON:\n\n${text}`, true);
+            return;
+        }
+        
+        if (data.success) {
+            showResult('✅ SUCCESS - Peminjaman Created!', data, false);
+        } else {
+            showResult('❌ API Error', `Status: ${response.status}\n\n${JSON.stringify(data, null, 2)}`, true);
+        }
+        
+    } catch (error) {
+        showResult('❌ Network/Fetch Error', `${error.name}: ${error.message}`, true);
+    }
+}
+
+async function testCsrfToken() {
+    showResult('🔄 Testing CSRF Token...', 'Loading...');
+    
+    try {
+        const response = await fetch(baseUrl + '/csrf-token');
+        const data = await response.json();
+        
+        if (data.token) {
+            showResult('✅ CSRF Token Retrieved', `Token: ${data.token.substring(0, 40)}...`, false);
+        } else {
+            showResult('❌ CSRF Token Error', `No token in response: ${JSON.stringify(data)}`, true);
+        }
+    } catch (error) {
+        showResult('❌ CSRF Test Error', error.message, true);
+    }
+}
+
+async function testDatabaseConnection() {
+    showResult('🔄 Testing Database Connection...', 'Loading...');
+    
+    try {
+        const response = await fetch(baseUrl + '/api/test-db');
+        const data = await response.json();
+        
+        showResult('✅ Database Test Result', data, !data.connected);
+    } catch (error) {
+        showResult('❌ Database Test Error', error.message, true);
+    }
+}
+</script>
+</body>
+</html>

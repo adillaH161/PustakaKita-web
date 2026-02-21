@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Debug - Users Sync Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 { color: #333; }
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-left: 4px solid #d4af37;
+            border-radius: 4px;
+        }
+        button {
+            background: #d4af37;
+            color: #1a3a3a;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        button:hover {
+            background: #e8c547;
+        }
+        pre {
+            background: #333;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 12px;
+        }
+        .success { color: #4CAF50; }
+        .error { color: #F44336; }
+        .info { color: #2196F3; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #1a3a3a;
+            color: white;
+        }
+        tr:hover {
+            background: #f8f8f8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 API Debug - Users Sync Test</h1>
+        
+        <div class="section">
+            <h2>📋 Diagnostic API Test</h2>
+            <p>Test API endpoint tanpa memerlukan login admin</p>
+            <button onclick="testDiagnosticAPI()">Test Diagnostic API</button>
+            <button onclick="testAuthenticatedAPI()">Test Admin API (Requires Auth)</button>
+            <button onclick="clearOutput()">Clear Output</button>
+        </div>
+
+        <div class="section">
+            <h2>📊 Test Results</h2>
+            <div id="output" style="white-space: pre-wrap; font-family: monospace; font-size: 13px;"></div>
+        </div>
+
+        <div class="section">
+            <h2>👥 Users Data Table</h2>
+            <div id="tableOutput"></div>
+        </div>
+
+        <div class="section">
+            <h2>ℹ️ Instructions</h2>
+            <ol>
+                <li>Click "Test Diagnostic API" to see if basic API is working</li>
+                <li>Check browser console (F12) for detailed logs</li>
+                <li>If API returns data, check if names/emails match current database</li>
+                <li>Test from admin user list page - open F12 console and check sync logs</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        function log(message, type = 'info') {
+            const output = document.getElementById('output');
+            const timestamp = new Date().toLocaleTimeString();
+            const color = type === 'error' ? '#F44336' : (type === 'success' ? '#4CAF50' : '#2196F3');
+            const typeEmoji = type === 'error' ? '❌' : (type === 'success' ? '✅' : 'ℹ️');
+            const line = `<span style="color: ${color};">${typeEmoji} [${timestamp}] ${message}</span>\n`;
+            output.innerHTML += line;
+            output.scrollTop = output.scrollHeight;
+            console.log(message);
+        }
+
+        function clearOutput() {
+            document.getElementById('output').innerHTML = '';
+            document.getElementById('tableOutput').innerHTML = '';
+        }
+
+        async function testDiagnosticAPI() {
+            log('Starting Diagnostic API Test...');
+            try {
+                const response = await fetch('/aplikasi-digital/api/diagnostic/users-data');
+                log(`Response Status: ${response.status} ${response.statusText}`, response.ok ? 'success' : 'error');
+                
+                const data = await response.json();
+                log(`Response received: ${JSON.stringify(data, null, 2)}`, response.ok ? 'success' : 'error');
+                
+                if (data.success && data.data) {
+                    displayUsersTable(data.data);
+                    log(`✅ API Working! Found ${data.data.length} users`, 'success');
+                } else {
+                    log(`API Error: ${data.error || 'Unknown error'}`, 'error');
+                }
+            } catch (error) {
+                log(`Fetch Error: ${error.message}`, 'error');
+                log(`Full Error: ${JSON.stringify(error)}`, 'error');
+            }
+        }
+
+        async function testAuthenticatedAPI() {
+            log('Testing Authenticated Admin API...');
+            try {
+                const response = await fetch('/aplikasi-digital/admin/api/users-data');
+                log(`Response Status: ${response.status} ${response.statusText}`);
+                
+                if (!response.ok) {
+                    log(`⚠️ Requires authentication or admin access`, 'error');
+                    return;
+                }
+                
+                const data = await response.json();
+                log(`Response: ${JSON.stringify(data, null, 2)}`, 'success');
+                
+                if (data.success && data.data) {
+                    displayUsersTable(data.data);
+                    log(`✅ Admin API Working! Found ${data.data.length} users`, 'success');
+                }
+            } catch (error) {
+                log(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        function displayUsersTable(users) {
+            let html = '<table>';
+            html += '<thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Created At</th></tr></thead>';
+            html += '<tbody>';
+            
+            users.forEach(user => {
+                html += `<tr>
+                    <td>${user.id}</td>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.role}</td>
+                    <td>${user.created_at}</td>
+                </tr>`;
+            });
+            
+            html += '</tbody></table>';
+            document.getElementById('tableOutput').innerHTML = html;
+        }
+
+        // Auto-log on page load
+        window.addEventListener('load', function() {
+            log('Debug page loaded');
+            log('URL: ' + window.location.href);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🧪 Test Pinjam API</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2e8b57; }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #2e8b57;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #237d42;
+        }
+        .output {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: monospace;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .success { color: #00ff00; }
+        .error { color: #ff6b6b; }
+        .info { color: #ffff00; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🧪 Test API Pinjam Buku</h1>
+    <p>Test endpoint pinjam secara langsung untuk debugging</p>
+</div>
+
+<div class="card">
+    <h3>Konfigurasi</h3>
+    <div class="form-group">
+        <label>Base URL:</label>
+        <input type="text" id="baseUrl" value="http://localhost/aplikasi-digital/public" />
+    </div>
+    <div class="form-group">
+        <label>User ID (untuk header info):</label>
+        <input type="number" id="userId" placeholder="Misal: 1" />
+    </div>
+    <div class="form-group">
+        <label>Book ID (Buku yang akan dipinjam):</label>
+        <input type="number" id="bookId" value="1" placeholder="Misal: 1" />
+    </div>
+    <div class="form-group">
+        <label>Durasi (hari):</label>
+        <input type="number" id="durasi" value="7" min="1" max="90" />
+    </div>
+    <div class="form-group">
+        <label>CSRF Token:</label>
+        <input type="text" id="csrfToken" placeholder="Diambil dari meta tag csrf-token" />
+    </div>
+    <button onclick="testAPI()">▶ Test API</button>
+</div>
+
+<div class="card">
+    <h3>Output</h3>
+    <div class="output" id="output">Waiting for test...</div>
+</div>
+
+<script>
+async function testAPI() {
+    const output = document.getElementById('output');
+    const baseUrl = document.getElementById('baseUrl').value;
+    const bookId = document.getElementById('bookId').value;
+    const durasi = document.getElementById('durasi').value;
+    const csrfToken = document.getElementById('csrfToken').value;
+    
+    output.innerHTML = '<span class="info">Testing API...</span>\n';
+    
+    try {
+        // Step 1: Show request details
+        output.innerHTML += '\n<span class="info">═══ REQUEST DETAILS ═══</span>\n';
+        output.innerHTML += `URL: POST ${baseUrl}/buku/${bookId}/pinjam\n`;
+        output.innerHTML += `Headers:\n`;
+        output.innerHTML += `  - Content-Type: application/json\n`;
+        output.innerHTML += `  - X-CSRF-TOKEN: ${csrfToken || '(not provided)'}\n`;
+        output.innerHTML += `Body:\n`;
+        output.innerHTML += `  - durasi: ${durasi}\n`;
+        
+        // Step 2: Make request
+        output.innerHTML += '\n<span class="info">═══ SENDING REQUEST ═══</span>\n';
+        
+        const response = await fetch(`${baseUrl}/buku/${bookId}/pinjam`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': csrfToken || ''
+            },
+            body: JSON.stringify({ durasi: parseInt(durasi) })
+        });
+        
+        output.innerHTML += `<span class="success">Response Status: ${response.status}</span>\n`;
+        output.innerHTML += `Response Headers:\n`;
+        for (let [key, value] of response.headers) {
+            output.innerHTML += `  - ${key}: ${value}\n`;
+        }
+        
+        // Step 3: Get response body
+        output.innerHTML += '\n<span class="info">═══ RESPONSE BODY ═══</span>\n';
+        const text = await response.text();
+        output.innerHTML += text + '\n';
+        
+        // Step 4: Try to parse JSON
+        try {
+            const json = JSON.parse(text);
+            output.innerHTML += '\n<span class="success">═══ PARSED JSON ═══</span>\n';
+            output.innerHTML += JSON.stringify(json, null, 2) + '\n';
+            
+            if (json.success) {
+                output.innerHTML += '\n<span class="success">✓ SUCCESS! Data berhasil dikirim ke server.</span>\n';
+                output.innerHTML += `  Peminjaman ID: ${json.peminjaman_id}\n`;
+                output.innerHTML += `  Tanggal Pinjam: ${json.tanggal_pinjam}\n`;
+                output.innerHTML += `  Tanggal Kembali: ${json.tanggal_kembali}\n`;
+            } else {
+                output.innerHTML += '\n<span class="error">✗ REQUEST FAILED</span>\n';
+                output.innerHTML += `  Message: ${json.message}\n`;
+            }
+        } catch (e) {
+            output.innerHTML += '\n<span class="error">✗ Error parsing JSON: ' + e.message + '</span>\n';
+            output.innerHTML += 'Response mungkin HTML error page, bukan JSON.\n';
+        }
+        
+    } catch (error) {
+        output.innerHTML += `\n<span class="error">✗ Fetch Error: ${error.message}</span>\n`;
+    }
+}
+
+// Auto-fill CSRF token from page if available
+window.addEventListener('load', function() {
+    const csrfMeta = document.querySelector('meta[name="csrf-token"]');
+    if (csrfMeta) {
+        document.getElementById('csrfToken').value = csrfMeta.content;
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+<html>
+<head>
+    <title>Test Form Submit Ulasan</title>
+    <style>
+        .rating-input i {
+            font-size: 30px;
+            cursor: pointer;
+            color: #ccc;
+            margin: 5px;
+            transition: all 0.2s;
+        }
+        .rating-input i.active {
+            color: #ff9800;
+        }
+        .rating-input i:hover {
+            color: #ff9800;
+        }
+    </style>
+</head>
+<body>
+<h1>Test Form Submit Ulasan</h1>
+
+<form id="test-form" style="border: 1px solid #ccc; padding: 20px;">
+    <div style="margin-bottom: 20px;">
+        <label>Rating:</label>
+        <div class="rating-input">
+            <i class="fa-solid fa-star" onclick="setRating(1)">⭐</i>
+            <i class="fa-solid fa-star" onclick="setRating(2)">⭐</i>
+            <i class="fa-solid fa-star" onclick="setRating(3)">⭐</i>
+            <i class="fa-solid fa-star" onclick="setRating(4)">⭐</i>
+            <i class="fa-solid fa-star" onclick="setRating(5)">⭐</i>
+        </div>
+        <input type="hidden" name="rating" id="rating-value" value="0">
+        <p>Rating value: <span id="rating-display">0</span></p>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+        <label for="teks">Ulasan:</label><br>
+        <textarea id="teks" name="teks" cols="50" rows="5" placeholder="Tulis ulasan..."></textarea>
+    </div>
+
+    <button type="button" onclick="testSubmit()">Test Submit</button>
+</form>
+
+<div id="output" style="margin-top: 20px; border: 1px solid green; padding: 10px; white-space: pre-wrap; display:none;"></div>
+
+<script>
+    let currentRating = 0;
+
+    function setRating(rating) {
+        currentRating = parseInt(rating);
+        document.getElementById('rating-value').value = parseInt(rating);
+        document.getElementById('rating-display').textContent = parseInt(rating);
+        
+        const stars = document.querySelectorAll('.rating-input i');
+        stars.forEach((star, index) => {
+            if (index < parseInt(rating)) {
+                star.classList.add('active');
+            } else {
+                star.classList.remove('active');
+            }
+        });
+        
+        console.log('setRating called with:', rating);
+        console.log('currentRating =', currentRating);
+        console.log('rating-value input =', document.getElementById('rating-value').value);
+    }
+
+    function testSubmit() {
+        const rating = parseInt(document.getElementById('rating-value').value);
+        const teks = document.getElementById('teks').value.trim();
+        
+        console.log('testSubmit called');
+        console.log('rating (parsed):', rating, 'type:', typeof rating);
+        console.log('teks:', teks);
+        
+        const output = document.getElementById('output');
+        output.style.display = 'block';
+        output.innerHTML = `
+FORM DATA TO SEND:
+- rating: ${rating} (type: ${typeof rating})
+- teks: ${teks}
+
+TESTING STAR GENERATION:
+Rating integer: ${rating}
+Old Array way would create: Array(${rating}).fill(star) → ${rating} stars
+New Loop way creates: ${generateStarsNewWay(rating)}
+
+RAW FORM VALUES:
+${JSON.stringify({
+    rating: document.getElementById('rating-value').value,
+    rating_parsed: parseInt(document.getElementById('rating-value').value),
+    teks: teks
+}, null, 2)}
+        `;
+    }
+
+    function generateStarsNewWay(rating) {
+        let stars = '';
+        for (let i = 0; i < rating; i++) {
+            stars += '⭐';
+        }
+        for (let i = rating; i < 5; i++) {
+            stars += '☆';
+        }
+        return stars + ` (${rating} stars)`;
+    }
+
+    // Test setRating on page load
+    console.log('Page loaded');
+</script>
+</body>
+</html>

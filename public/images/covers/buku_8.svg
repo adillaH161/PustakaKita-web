@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450" viewBox="0 0 300 450">
+  <!-- Background -->
+  <rect width="300" height="350" fill="#FFA502"/>
+  
+  <!-- Dark bottom section -->
+  <rect y="350" width="300" height="100" fill="#333333"/>
+  
+  <!-- Decorative line at top -->
+  <rect y="10" width="280" height="20" x="10" fill="#000000" opacity="0.2" rx="3"/>
+  
+  <!-- Title -->
+  <text x="150" y="120" font-size="28" font-weight="bold" text-anchor="middle" fill="white" font-family="Arial, sans-serif">
+    Master UTBK
+  </text>
+  
+  <!-- Subtitle -->
+  <text x="150" y="180" font-size="20" text-anchor="middle" fill="white" font-family="Arial, sans-serif">
+    Matematika & Sains
+  </text>
+  
+  <!-- Decorative element -->
+  <line x1="30" y1="220" x2="270" y2="220" stroke="white" stroke-width="2" opacity="0.5"/>
+  
+  <!-- Bottom info -->
+  <text x="20" y="380" font-size="12" fill="white" font-family="Arial, sans-serif">Buku Pelajaran</text>
+  <text x="20" y="405" font-size="12" fill="white" font-family="Arial, sans-serif">Perpustakaan Digital</text>
+  <text x="20" y="430" font-size="14" font-weight="bold" fill="white" font-family="Arial, sans-serif">2027</text>
+</svg>

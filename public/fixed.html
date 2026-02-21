@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>✅ Pinjam Fixed - Test It!</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2e8b57 0%, #1e5a3f 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            max-width: 600px;
+            text-align: center;
+        }
+        h1 { 
+            color: #2e8b57;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+        .success-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: bounce 0.6s ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 1.05em;
+        }
+        .step-box {
+            background: #f0f8f5;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 4px solid #2e8b57;
+            text-align: left;
+        }
+        .step-box h3 {
+            color: #2e8b57;
+            margin-bottom: 10px;
+        }
+        .step-box ol {
+            margin-left: 20px;
+            color: #555;
+        }
+        .step-box li {
+            margin-bottom: 8px;
+        }
+        .button-container {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        a, button {
+            padding: 14px 30px;
+            border-radius: 8px;
+            border: none;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: #2e8b57;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #237d42;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(46, 139, 87, 0.3);
+        }
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        .fix-details {
+            background: #fffacd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: left;
+            border: 1px solid #ffc107;
+            font-size: 0.9em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="success-icon">✅</div>
+    <h1>Pinjam Buku Sudah Diperbaiki!</h1>
+    
+    <p>Masalah database column name telah diselesaikan. Sistem pinjam buku sekarang siap digunakan!</p>
+    
+    <div class="step-box">
+        <h3>📋 Apa yang Diperbaiki?</h3>
+        <ul style="margin-left: 20px; text-align: left;">
+            <li><strong>Model Peminjaman:</strong> Diperbarui menggunakan nama kolom yang benar: <code>tanggal_pinjam</code></li>
+            <li><strong>Controller:</strong> Pinjam function sekarang menggunakan kolom yang benar</li>
+            <li><strong>Cache Laravel:</strong> Semua cache sudah dihapus untuk memastikan kode terbaru dijalankan</li>
+        </ul>
+    </div>
+    
+    <div class="step-box">
+        <h3>🎯 Cara Menguji:</h3>
+        <ol>
+            <li>Pastikan Anda sudah login sebagai user</li>
+            <li>Buka halaman detail buku atau kategori buku</li>
+            <li>Klik tombol "<strong>Pinjam Buku</strong>"</li>
+            <li>Modal akan muncul dengan pilihan durasi</li>
+            <li>Pilih durasi dan klik "<strong>Pinjam Buku</strong>"</li>
+            <li>
+                Anda sekarang akan melihat:
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>✅ Loading state dengan pesan "Menunggu Konfirmasi"</li>
+                    <li>✅ Kemudian pesan sukses dengan icon checkmark</li>
+                    <li>✅ Modal akan menutup otomatis setelah 3 detik</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+    
+    <div class="fix-details">
+        <strong>Detail Teknis Perbaikan:</strong><br>
+        Database table <code>peminjaman</code> memiliki kolom: <code>tanggal_pinjam</code> (bukan <code>tanggal_peminjaman</code>).<br>
+        Model dan Controller sudah diperbarui untuk menggunakan nama kolom yang benar.
+    </div>
+    
+    <div class="button-container">
+        <a href="/" class="btn-primary">← Kembali ke Beranda</a>
+        <a href="/index" class="btn-secondary">Lihat Buku →</a>
+    </div>
+</div>
+</body>
+</html>

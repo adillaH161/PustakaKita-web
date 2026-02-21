@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🔧 Pinjam Buku - Troubleshooting</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2e8b57 0%, #1e5a3f 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        h1 {
+            color: #2e8b57;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 1em;
+        }
+        .steps {
+            display: grid;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .step-card {
+            background: #f9f9f9;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+        .step-card:hover {
+            border-color: #2e8b57;
+            box-shadow: 0 5px 15px rgba(46, 139, 87, 0.1);
+        }
+        .step-card h3 {
+            color: #2e8b57;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .step-icon {
+            font-size: 1.5em;
+        }
+        .step-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .step-card button {
+            background: #2e8b57;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .step-card button:hover, .step-card a:hover {
+            background: #237d42;
+        }
+        .step-card a {
+            background: #2e8b57;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        .output {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 10px;
+            display: none;
+        }
+        .output.show {
+            display: block;
+        }
+        .success {
+            color: #00ff00;
+        }
+        .error {
+            color: #ff6b6b;
+        }
+        .info {
+            color: #ffff00;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🔧 Pinjam Buku - Troubleshooting & Verification</h1>
+        <p class="subtitle">Follow these steps to verify and fix the peminjaman functionality</p>
+    </div>
+
+    <div class="steps">
+        <div class="step-card">
+            <h3>
+                <span class="step-icon">1️⃣</span>
+                Check Database Structure
+            </h3>
+            <p>Verify that the peminjaman table has all required columns including tanggal_pinjam.</p>
+            <button onclick="checkDatabase()">▶ Check Database</button>
+            <div id="dbOutput" class="output"></div>
+        </div>
+
+        <div class="step-card">
+            <h3>
+                <span class="step-icon">2️⃣</span>
+                Test Direct Insert
+            </h3>
+            <p>Test if Peminjaman::create() works directly without going through the web request.</p>
+            <button onclick="testDirectInsert()">▶ Test Direct Insert</button>
+            <div id="insertOutput" class="output"></div>
+        </div>
+
+        <div class="step-card">
+            <h3>
+                <span class="step-icon">3️⃣</span>
+                Check Error Logs
+            </h3>
+            <p>View the latest Laravel error logs to see what's happening.</p>
+            <button onclick="checkLogs()">▶ Check Error Logs</button>
+            <div id="logsOutput" class="output"></div>
+        </div>
+
+        <div class="step-card">
+            <h3>
+                <span class="step-icon">4️⃣</span>
+                Clear All Caches
+            </h3>
+            <p>Clear Laravel cache, config, and view cache to ensure fresh code execution.</p>
+            <button onclick="clearCaches()">▶ Clear Caches</button>
+            <div id="cacheOutput" class="output"></div>
+        </div>
+
+        <div class="step-card">
+            <h3>
+                <span class="step-icon">5️⃣</span>
+                Try Pinjam
+            </h3>
+            <p>Now try to borrow a book from the detail page. Should work!</p>
+            <a href="/aplikasi-digital/public/buku">📚 Go to Books</a>
+        </div>
+    </div>
+</div>
+
+<script>
+async function makeRequest(url) {
+    try {
+        const response = await fetch(url);
+        const text = await response.text();
+        return text;
+    } catch (error) {
+        return `<span class="error">Error: ${error.message}</span>`;
+    }
+}
+
+function checkDatabase() {
+    const output = document.getElementById('dbOutput');
+    output.classList.add('show');
+    output.innerHTML = '<span class="info">Loading database check...</span>';
+    
+    makeRequest('/aplikasi-digital/complete_db_check.php').then(result => {
+        output.innerHTML = result.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    });
+}
+
+function testDirectInsert() {
+    const output = document.getElementById('insertOutput');
+    output.classList.add('show');
+    output.innerHTML = '<span class="info">Testing direct insert...</span>';
+    
+    makeRequest('/aplikasi-digital/test_pinjam_direct.php').then(result => {
+        output.innerHTML = result.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    });
+}
+
+function checkLogs() {
+    const output = document.getElementById('logsOutput');
+    output.classList.add('show');
+    output.innerHTML = '<span class="info">Fetching error logs...</span>';
+    
+    makeRequest('/aplikasi-digital/check_error_log.php').then(result => {
+        output.innerHTML = result.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    });
+}
+
+function clearCaches() {
+    const output = document.getElementById('cacheOutput');
+    output.classList.add('show');
+    output.innerHTML = '<span class="info">Clearing caches...</span>';
+    
+    makeRequest('/aplikasi-digital/public/clear_cache.php').then(result => {
+        output.innerHTML = result.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    });
+}
+</script>
+</body>
+</html>

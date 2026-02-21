@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64)" version="29.3.0">
+  <diagram id="usecase_diagram" name="USE CASE DIAGRAM">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="2000" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Title -->
+        <mxCell id="title" value="USE CASE DIAGRAM - PERPUSTAKAAN DIGITAL" style="text;html=1;fontSize=18;fontStyle=bold;align=center;fillColor=#b3e5fc;strokeColor=#0277bd;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="300" y="20" width="1400" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- System Boundary -->
+        <mxCell id="boundary" value="PERPUSTAKAAN DIGITAL SISTEM&#xa;(Library System)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=bold;align=center;fillColor=#f5f5f5;strokeColor=#424242;strokeWidth=3;dashed=1;" parent="1" vertex="1">
+          <mxGeometry x="400" y="120" width="1200" height="1800" as="geometry" />
+        </mxCell>
+        
+        <!-- ACTORS (External Users) LEFT SIDE -->
+        <!-- User Actor -->
+        <mxCell id="actor_user" value="USER&#xa;(Pembaca)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fontSize=11;fontStyle=bold;fillColor=#c8e6c9;strokeColor=#388e3c;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="80" y="400" width="80" height="100" as="geometry" />
+        </mxCell>
+        
+        <!-- Admin Actor -->
+        <mxCell id="actor_admin" value="ADMIN&#xa;(Pengelola)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fontSize=11;fontStyle=bold;fillColor=#ffecb3;strokeColor=#f57f17;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="80" y="750" width="80" height="100" as="geometry" />
+        </mxCell>
+        
+        <!-- Petugas Actor -->
+        <mxCell id="actor_petugas" value="PETUGAS&#xa;(Staf)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fontSize=11;fontStyle=bold;fillColor=#bbdefb;strokeColor=#1565c0;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="80" y="1100" width="80" height="100" as="geometry" />
+        </mxCell>
+        
+        <!-- ========== USER USE CASES ========== -->
+        <mxCell id="uc_login" value="UC1: Login/Logout" style="ellipse;whiteSpace=wrap;html=1;fontSize=9;align=center;fillColor=#d4e6f1;strokeColor=#2980b9;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="450" y="150" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_search" value="UC2: Search/Browse&#xa;Buku" style="ellipse;whiteSpace=wrap;html=1;fontSize=9;align=center;fillColor#fff2cc;strokeColor#f39c12;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="600" y="150" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_detail" value="UC3: Lihat Detail Buku&#xa;&amp; Rating" style="ellipse;whiteSpace=wrap;html=1;fontSize=8;align=center;fillColor=#fff2cc;strokeColor#f39c12;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="750" y="150" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_borrow" value="UC4: Pinjam Buku" style="ellipse;whiteSpace=wrap;html=1;fontSize=9;align=center;fillColor#f4cccc;strokeColor#c5221f;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="900" y="150" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_read" value="UC5: BACA BUKU&#xa;(Online)" style="ellipse;whiteSpace=wrap;html=1;fontSize=9;align=center;fillColor#d5f4e6;strokeColor#27ae60;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="1050" y="150" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_review" value="UC6: Tulis Ulasan&#xa;&amp; Rating" style="ellipse;whiteSpace=wrap;html=1;fontSize=8;align=center;fillColor#e1d5e7;strokeColor#9673a6;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="150" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_return" value="UC7: Kembalikan Buku" style="ellipse;whiteSpace=wrap;html=1;fontSize=9;align=center;fillColor#e8f8f5;strokeColor#16a085;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="1350" y="150" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_favorite" value="UC8: Kelola Favorit" style="ellipse;whiteSpace=wrap;html=1;fontSize=9;align=center;fillColor#d9d2e9;strokeColor#5b2c6f;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="450" y="280" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_history" value="UC9: Riwayat Baca&#xa;&amp; Peminjaman" style="ellipse;whiteSpace=wrap;html=1;fontSize=8;align=center;fillColor#fef5e7;strokeColor#e67e22;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="600" y="280" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_profile" value="UC10: Update Profil&#xa;&amp; Password" style="ellipse;whiteSpace=wrap;html=1;fontSize=8;align=center;fillColor#fef5e7;strokeColor#e67e22;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="750" y="280" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- ========== ADMIN USE CASES ========== -->
+        <mxCell id="uc_user_mgmt" value="UC11: Kelola User" style="ellipse;whiteSpace=wrap;html=1;fontSize=9;align=center;fillColor#c5cae9;strokeColor#3f51b5;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="450" y="500" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_book_mgmt" value="UC12: Kelola Buku" style="ellipse;whiteSpace=wrap;html=1;fontSize=9;align=center;fillColor#ffe0b2;strokeColor#e65100;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="600" y="500" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_category_mgmt" value="UC13: Kelola Kategori" style="ellipse;whiteSpace=wrap;html=1;fontSize=9;align=center;fillColor#f0f4c3;strokeColor#827717;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="750" y="500" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_petugas_mgmt" value="UC14: Kelola Petugas" style="ellipse;whiteSpace=wrap;html=1;fontSize=9;align=center;fillColor#e0f2f1;strokeColor#004d40;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="900" y="500" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_approve_borrow" value="UC15: Approve&#xa;Peminjaman" style="ellipse;whiteSpace=wrap;html=1;fontSize=8;align=center;fillColor#f3e5f5;strokeColor#7b1fa2;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="1050" y="500" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_approve_return" value="UC16: Approve&#xa;Pengembalian" style="ellipse;whiteSpace=wrap;html=1;fontSize=8;align=center;fillColor#f3e5f5;strokeColor#7b1fa2;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="500" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_manage_review" value="UC17: Kelola Ulasan" style="ellipse;whiteSpace=wrap;html=1;fontSize=9;align=center;fillColor#ffccbc;strokeColor#bf360c;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="1350" y="500" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_report" value="UC18: Lihat Laporan&#xa;&amp; Statistik" style="ellipse;whiteSpace=wrap;html=1;fontSize=8;align=center;fillColor#b2dfdb;strokeColor#00695c;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="450" y="630" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- ========== PETUGAS USE CASES ========== -->
+        <mxCell id="uc_view_borrow" value="UC19: Lihat Peminjaman" style="ellipse;whiteSpace=wrap;html=1;fontSize=8;align=center;fillColor#bbdefb;strokeColor#1565c0;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="450" y="850" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_view_return" value="UC20: Lihat Pengembalian" style="ellipse;whiteSpace=wrap;html=1;fontSize=8;align=center;fillColor#bbdefb;strokeColor#1565c0;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="600" y="850" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_upload_book" value="UC21: Upload Buku&#xa;&amp; Cover" style="ellipse;whiteSpace=wrap;html=1;fontSize=8;align=center;fillColor#c9e4de;strokeColor#00796b;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="750" y="850" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_verify_user" value="UC22: Verifikasi User" style="ellipse;whiteSpace=wrap;html=1;fontSize=9;align=center;fillColor#c9e4de;strokeColor#00796b;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="900" y="850" width="110" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- ========== CONNECTIONS FROM USER ========== -->
+        <mxCell id="conn_user_login" edge="1" parent="1" source="actor_user" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn_user_search" edge="1" parent="1" source="actor_user" target="uc_search">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn_user_detail" edge="1" parent="1" source="actor_user" target="uc_detail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn_user_borrow" edge="1" parent="1" source="actor_user" target="uc_borrow">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn_user_read" edge="1" parent="1" source="actor_user" target="uc_read">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn_user_review" edge="1" parent="1" source="actor_user" target="uc_review">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn_user_return" edge="1" parent="1" source="actor_user" target="uc_return">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn_user_favorite" edge="1" parent="1" source="actor_user" target="uc_favorite">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn_user_history" edge="1" parent="1" source="actor_user" target="uc_history">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn_user_profile" edge="1" parent="1" source="actor_user" target="uc_profile">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- ========== CONNECTIONS FROM ADMIN ========== -->
+        <mxCell id="conn_admin_login" edge="1" parent="1" source="actor_admin" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn_admin_user" edge="1" parent="1" source="actor_admin" target="uc_user_mgmt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn_admin_book" edge="1" parent="1" source="actor_admin" target="uc_book_mgmt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn_admin_cat" edge="1" parent="1" source="actor_admin" target="uc_category_mgmt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn_admin_petugas" edge="1" parent="1" source="actor_admin" target="uc_petugas_mgmt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn_admin_approve_borrow" edge="1" parent="1" source="actor_admin" target="uc_approve_borrow">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn_admin_approve_return" edge="1" parent="1" source="actor_admin" target="uc_approve_return">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn_admin_review" edge="1" parent="1" source="actor_admin" target="uc_manage_review">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn_admin_report" edge="1" parent="1" source="actor_admin" target="uc_report">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- ========== CONNECTIONS FROM PETUGAS ========== -->
+        <mxCell id="conn_petugas_login" edge="1" parent="1" source="actor_petugas" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn_petugas_borrow" edge="1" parent="1" source="actor_petugas" target="uc_view_borrow">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn_petugas_return" edge="1" parent="1" source="actor_petugas" target="uc_view_return">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn_petugas_upload" edge="1" parent="1" source="actor_petugas" target="uc_upload_book">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn_petugas_verify" edge="1" parent="1" source="actor_petugas" target="uc_verify_user">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- ========== DEPENDENCIES / INCLUDES ========== -->
+        <mxCell id="inc_search_detail" edge="1" parent="1" source="uc_search" target="uc_detail" style="dashed=1;entryX=0.5;entryY=1;exitX=0.7;exitY=0;strokeWidth=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="710" y="210" as="sourcePoint" />
+            <mxPoint x="790" y="210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- LEGEND -->
+        <mxCell id="legend" value="LEGEND:&#xa;🔵 Ellipse = Use Case&#xa;🧑 Stick Figure = Actor (External User)&#xa;➡️ Arrow = Association/Interaction&#xa;- - ➡️ = Dependency/Include&#xa;━━ = System Boundary&#xa;" style="text;html=1;fontSize=9;align=left;fillColor=#f0f0f0;strokeColor#999;strokeWidth=1;rounded=1;" parent="1" vertex="1">
+          <mxGeometry x="450" y="1550" width="300" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="summary" value="TOTAL USE CASES: 22&#xa;- User Cases: 10&#xa;- Admin Cases: 8&#xa;- Petugas Cases: 4&#xa;&#xa;KEY FEATURES:&#xa;✓ Authentication&#xa;✓ Search &amp; Browse&#xa;✓ Borrowing Management&#xa;✓ BACA BUKU (NEW)&#xa;✓ Return Management&#xa;✓ Reviews &amp; Ratings&#xa;✓ Favorites&#xa;✓ Reading History&#xa;✓ User Management&#xa;✓ Book Management&#xa;✓ Category Management&#xa;✓ Reports &amp; Analytics" style="text;html=1;fontSize=9;align=left;fillColor=#e8f5e9;strokeColor#4caf50;strokeWidth=1;rounded=1;" parent="1" vertex="1">
+          <mxGeometry x="850" y="1550" width="400" height="150" as="geometry" />
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HTTP Request Test</title>
+    <meta name="csrf-token" content="">
+    <meta name="base-url" content="/aplikasi-digital/public">
+    <style>
+        body { font-family: monospace; background: #1e1e1e; color: #d4d4d4; padding: 20px; margin: 0; }
+        .container { max-width: 1000px; margin: 0 auto; background: #252526; padding: 20px; border-radius: 6px; }
+        h1 { color: #4ec9b0; }
+        .request { background: #1e1e1e; padding: 15px; margin: 15px 0; border-left: 4px solid #569cd6; border-radius: 4px; }
+        .response { background: #1e1e1e; padding: 15px; margin: 15px 0; border-left: 4px solid #4ec9b0; border-radius: 4px; }
+        .error { border-left-color: #f48771; }
+        input, button { padding: 10px; margin: 5px 0; width: 100%; box-sizing: border-box; }
+        button { background: #569cd6; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #9cdcfe; }
+        pre { overflow-x: auto; background: #1e1e1e; padding: 10px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📡 HTTP POST Request Tester</h1>
+    
+    <div style="margin-bottom: 20px;">
+        <label>Book ID:</label>
+        <input type="text" id="bookId" value="1" placeholder="Book ID">
+        
+        <label>Duration (days):</label>
+        <input type="text" id="duration" value="7" placeholder="Duration">
+        
+        <label>User ID (for logging):</label>
+        <input type="text" id="userId" value="29" placeholder="User ID">
+        
+        <button onclick="sendRequest()">Send POST to /buku/{id}/pinjam</button>
+    </div>
+    
+    <div id="results"></div>
+</div>
+
+<script>
+async function sendRequest() {
+    const bookId = document.getElementById('bookId').value;
+    const duration = parseInt(document.getElementById('duration').value);
+    const userId = document.getElementById('userId').value;
+    const resultsDiv = document.getElementById('results');
+    
+    const baseUrl = '/aplikasi-digital/public';
+    const url = baseUrl + `/buku/${bookId}/pinjam`;
+    
+    // Get CSRF token from server  
+    let csrfToken = '';
+    try {
+        const tokenResponse = await fetch(baseUrl + '/csrf-token');
+        csrfToken = await tokenResponse.text();
+    } catch (e) {
+        console.log('Could not fetch CSRF token');
+    }
+    
+    const requestData = {
+        durasi: duration,
+        _user_id: userId  // Added for logging
+    };
+    
+    let html = '<div class="request"><h2>Request</h2>';
+    html += '<strong>Method:</strong> POST<br>';
+    html += '<strong>URL:</strong> <code>' + url + '</code><br>';
+    html += '<strong>Headers:</strong><pre>' + JSON.stringify({
+        'Content-Type': 'application/json',
+        'X-CSRF-TOKEN': csrfToken.substring(0, 20) + '...'
+    }, null, 2) + '</pre>';
+    html += '<strong>Body:</strong><pre>' + JSON.stringify(requestData, null, 2) + '</pre></div>';
+    
+    resultsDiv.innerHTML = html + '<div class="response"><h2>Response</h2><p style="color: #999;">Sending...</p></div>';
+    
+    try {
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': csrfToken,
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(requestData)
+        });
+        
+        const text = await response.text();
+        let data = null;
+        
+        try {
+            data = JSON.parse(text);
+        } catch (e) {
+            console.error('JSON parse error:', e);
+        }
+        
+        html += '<div class="response' + (response.ok ? '' : ' error') + '"><h2>Response</h2>';
+        html += '<strong>Status:</strong> ' + response.status + ' ' + response.statusText + '<br>';
+        html += '<strong>Content-Type:</strong> ' + response.headers.get('content-type') + '<br>';
+        html += '<strong>Body:</strong><pre>' + (data ? JSON.stringify(data, null, 2) : text) + '</pre>';
+        
+        if (data) {
+            if (data.success) {
+                html += '<div style="color: #4ec9b0; padding: 10px; background: rgba(78, 201, 176, 0.1); border-radius: 4px; margin-top: 10px;">✅ Request was successful!</div>';
+            } else {
+                html += '<div style="color: #f48771; padding: 10px; background: rgba(244, 135, 113, 0.1); border-radius: 4px; margin-top: 10px;">❌ ' + (data.message || 'Request failed') + '</div>';
+            }
+        }
+        
+        html += '</div>';
+        resultsDiv.innerHTML = html;
+        
+    } catch (error) {
+        html += '<div class="response error"><h2>Network Error</h2><pre>' + error.toString() + '</pre></div>';
+        resultsDiv.innerHTML = html;
+    }
+}
+
+// On load, try to get CSRF token
+window.addEventListener('load', async () => {
+    try {
+        const tokenResp = await fetch('/aplikasi-digital/public/csrf-token');
+        const token = await tokenResp.text();
+        document.querySelector('meta[name="csrf-token"]').content = token;
+    } catch (e) {
+        console.log('CSRF token fetch failed:', e);
+    }
+});
+</script>
+</body>
+</html>

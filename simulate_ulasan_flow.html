@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simulate Ulasan Flow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .rating-input i {
+            font-size: 24px;
+            cursor: pointer;
+            color: #ccc;
+            margin: 5px;
+        }
+        .rating-input i.active {
+            color: #ff9800;
+        }
+        .ulasan-rating i {
+            font-size: 18px;
+            color: #ff9800;
+            margin-right: 3px;
+        }
+        .empty-star {
+            color: #ccc;
+        }
+        body {
+            font-family: Arial;
+            max-width: 600px;
+            margin: 20px auto;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Test: Simulasi Flow Ulasan</h2>
+
+<h3>1. Form Input</h3>
+<div style="border: 1px solid blue; padding: 15px;">
+    <p>Pilih Rating:</p>
+    <div class="rating-input">
+        <i class="fa-solid fa-star" onclick="setRating(1)"></i>
+        <i class="fa-solid fa-star" onclick="setRating(2)"></i>
+        <i class="fa-solid fa-star" onclick="setRating(3)"></i>
+        <i class="fa-solid fa-star" onclick="setRating(4)"></i>
+        <i class="fa-solid fa-star" onclick="setRating(5)"></i>
+    </div>
+    <input type="hidden" id="rating-value" value="0">
+    <p>Rating: <strong id="rating-display">0</strong></p>
+    
+    <button onclick="simulateSubmit()">Submit (Simulate)</button>
+</div>
+
+<h3>2. Simulasi Response dari Server</h3>
+<div id="server-response" style="border: 1px solid green; padding: 15px; display: none;">
+    <pre id="response-json"></pre>
+</div>
+
+<h3>3. Ulasan yang Ditampilkan</h3>
+<div id="ulasan-list" style="border: 1px solid red; padding: 15px;">
+    <p style="color: #999;">Ulasan akan muncul di sini...</p>
+</div>
+
+<h3>4. Debug Info</h3>
+<div style="border: 1px solid gray; padding: 15px; background: #f5f5f5;">
+    <pre id="debug-info"></pre>
+</div>
+
+<script>
+    let currentRating = 0;
+    let debugLog = [];
+
+    function log(msg) {
+        debugLog.push(msg);
+        updateDebug();
+    }
+
+    function updateDebug() {
+        document.getElementById('debug-info').textContent = debugLog.join('\n');
+    }
+
+    function setRating(rating) {
+        currentRating = parseInt(rating);
+        document.getElementById('rating-value').value = parseInt(rating);
+        document.getElementById('rating-display').textContent = parseInt(rating);
+        
+        const stars = document.querySelectorAll('.rating-input i');
+        stars.forEach((star, index) => {
+            if (index < parseInt(rating)) {
+                star.classList.add('active');
+            } else {
+                star.classList.remove('active');
+            }
+        });
+        
+        log(`[FORM] setRating(${rating}) called`);
+        log(`[FORM] currentRating = ${currentRating}`);
+        log(`[FORM] rating-value input = ${document.getElementById('rating-value').value}`);
+    }
+
+    function simulateSubmit() {
+        const ratingValue = document.getElementById('rating-value').value;
+        const rating = parseInt(ratingValue);
+        
+        log(`\n[SUBMIT] Form submission started`);
+        log(`[SUBMIT] Rating from hidden input: "${ratingValue}" (type: ${typeof ratingValue})`);
+        log(`[SUBMIT] Rating parsed: ${rating} (type: ${typeof rating})`);
+        
+        if (!rating || rating === 0) {
+            alert('Pilih rating terlebih dahulu');
+            return;
+        }
+
+        // Simulate server response
+        const serverResponse = {
+            success: true,
+            message: 'Ulasan berhasil ditambahkan!',
+            ulasan: {
+                id: 1,
+                nama: 'Test User',
+                avatar: 'https://ui-avatars.com/api/?name=Test',
+                rating: rating,  // Server mengirim rating sesuai yang diterima
+                teks: 'Test review',
+                tanggal: 'baru saja',
+                likes: 0,
+                is_liked: false,
+                user_id: 1,
+                replies: [],
+            }
+        };
+
+        log(`[SERVER] Response received with rating: ${serverResponse.ulasan.rating}`);
+        
+        // Show response JSON
+        document.getElementById('server-response').style.display = 'block';
+        document.getElementById('response-json').textContent = JSON.stringify(serverResponse, null, 2);
+
+        // Display ulasan
+        const data = serverResponse;
+        const ulasanList = document.getElementById('ulasan-list');
+        
+        const newUlasanHtml = `
+            <div class="ulasan-item" style="border-bottom: 1px solid #eee; padding: 15px 0;">
+                <div style="margin-bottom: 10px;">
+                    <strong>${data.ulasan.nama}</strong> - ${data.ulasan.tanggal}
+                </div>
+                
+                <div class="ulasan-rating">
+                    ${(() => {
+                        const ratingRaw = data.ulasan.rating;
+                        const ratingParsed = parseInt(ratingRaw) || 0;
+                        log(`[DISPLAY] Rating raw: "${ratingRaw}" (type: ${typeof ratingRaw})`);
+                        log(`[DISPLAY] Rating parsed: ${ratingParsed} (type: ${typeof ratingParsed})`);
+                        
+                        let stars = '';
+                        for (let i = 0; i < ratingParsed; i++) {
+                            stars += '<i class="fa-solid fa-star"></i>';
+                        }
+                        for (let i = ratingParsed; i < 5; i++) {
+                            stars += '<i class="fa-regular fa-star empty-star"></i>';
+                        }
+                        log(`[DISPLAY] Generated ${ratingParsed} filled stars + ${5-ratingParsed} empty stars`);
+                        return stars;
+                    })()}
+                </div>
+                
+                <p style="margin: 10px 0;">${data.ulasan.teks}</p>
+            </div>
+        `;
+
+        ulasanList.innerHTML = newUlasanHtml;
+        log(`[DISPLAY] Ulasan HTML inserted`);
+    }
+
+    log('Page loaded');
+</script>
+
+</body>
+</html>

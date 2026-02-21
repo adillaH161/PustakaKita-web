@@ -1,0 +1,41 @@
+KISAH CINTA DI PANTAI
+
+Bagian 1: Pertemuan Pertama
+
+Pada suatu sore yang indah di tepi pantai, Rina duduk di atas pasir putih sambil memandangi ombak yang menghampiri pantai. Angin laut menyapu rambutnya dengan lembut, membawa aroma garam dan ketenangan. Dia sudah lama tidak merasakan kedamaian seperti ini.
+
+Tiba-tiba, seorang pemuda berlari mengejar bola yang terbang ke arahnya. Dia berusaha menangkapnya tetapi jatuh dengan keras di sebelah Rina. Ketika dia bangun, mata mereka bertemu untuk pertama kalinya.
+
+"Maaf," kata pemuda itu sambil tersenyum. Rina tersipu-sipu. Nama pemuda itu adalah Arjun, seorang pelukis amatir yang gemar menangkap keindahan alam dalam kanvasnya. Dari sinilah dimulai kisah cinta mereka.
+
+Bagian 2: Hari-hari yang Indah
+
+Setiap hari, Rina dan Arjun bertemu di pantai yang sama saat matahari terbenam. Mereka berjalan beriringan sambil berbicara tentang mimpi, harapan, dan kehidupan. Arjun menggambar Rina di tepi pantai, menangkap keindahan dan kedebuan dalam setiap goresan pensil.
+
+Hari-hari berlalu dengan cepat. Musim berubah, tetapi perasaan mereka tidak berubah. Arjun memberi Rina lukisan-lukisannya yang paling berharga. Rina berbagi mimpinya yang selama ini tersembat dalam hati.
+
+Ketika bulan purnama muncul di langit, Arjun akhirnya berani mengungkapkan perasaannya. "Rina, aku mencintaimu," katanya sambil menunjukkan lukisan terbaru yang menggambarkan wajah Rina di bawah cahaya bulan purnama.
+
+Bagian 3: Cinta Sejati
+
+Rina pun mengakui perasaan yang telah lama dia sembunyikan. Mereka berpelukan erat, mendengarkan detak jantung satu sama lain di tepi pantai yang mereka cintai. Tidak ada kata-kata yang lebih indah daripada keheningan di antara dua hati yang mencintai.
+
+Tahun-tahun berlalu, dan cinta mereka tetap membara. Arjun menjadi seorang seniman terkenal, tetapi dia tidak pernah melupakan momen-momen indah di pantai. Setiap karyanya mencerminkan cinta kepada Rina. Rina menjadi istri dan muse-nya, menginspirasi setiap warna dan goresan di kanvas.
+
+Mereka memilih hidup di rumah kecil di tepi pantai, tempat di mana semua dimulai. Setiap matahari terbenam, mereka duduk bersama, mengenang hari-hari awal cinta mereka, dan memahami bahwa kehidupan mereka adalah karya seni yang paling indah.
+
+Bagian 4: Warisan Cinta
+
+Ketika Rina dan Arjun sudah tua, anak-anak dan cucu-cucu mereka berkumpul di rumah mereka di pantai. Mereka mendengarkan kisah cinta nenek dan kakek mereka berkali-kali, merinding setiap kali mendengarnya.
+
+Di dinding rumah mereka bergantung ratusan lukisan Arjun, masing-masing menceritakan kisah yang berbeda, tetapi semuanya berpusat pada satu hal: cinta kepada Rina. Anak-anak Rina mewarisi nilai cinta dan seni dari orang tua mereka, menyebarkan pesan tentang keindahan cinta sejati kepada generasi berikutnya.
+
+Pada malam yang terakhir, ketika Rina dan Arjun duduk bersama di pantai yang mereka cintai, mereka tahu bahwa walaupun mereka akan pergi, cinta mereka akan tetap hidup selamanya. Itu tercermin dalam karya seni Arjun, dalam cerita yang diceritakan turun temurun, dan dalam hati setiap orang yang pernah mendengar kisah indah mereka.
+
+Pantai masih ada, ombak masih ada, dan cinta Rina dan Arjun akan selamanya menjadi bagian dari keindahan alam itu.
+
+---
+
+Kisah ini dapat digunakan untuk testing upload cerita di admin panel.
+Kisah dibagi menjadi 4 bagian/chapter yang akan otomatis di-split oleh sistem.
+Setiap bagian berisi beberapa paragraf yang akan ditampilkan saat user membaca buku.

@@ -1,0 +1,72 @@
+<?php
+// Verification script - show what the frontend should display
+?>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Peminjaman Durasi - Verification</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .section { margin: 20px 0; padding: 15px; background: #f5f5f5; border-radius: 8px; }
+        .option { padding: 10px; margin: 5px; background: white; border: 2px solid #ddd; border-radius: 5px; display: inline-block; }
+        .option.hour { border-color: #4CAF50; background: #e8f5e9; }
+        .option.day { border-color: #f44336; background: #ffebee; }
+        .check { color: #4CAF50; font-weight: bold; }
+        .wrong { color: #f44336; font-weight: bold; }
+        h2 { color: #333; }
+    </style>
+</head>
+<body>
+    <h1>✅ Peminjaman Durasi JAM - Verification</h1>
+    
+    <div class="section">
+        <h2>📋 Opsi Durasi yang BENAR (dalam JAM):</h2>
+        <div class="option hour"><span class="check">✓</span> 3 Jam</div>
+        <div class="option hour"><span class="check">✓</span> 6 Jam</div>
+        <div class="option hour"><span class="check">✓</span> 12 Jam (Default)</div>
+        <div class="option hour"><span class="check">✓</span> 24 Jam (1 Hari)</div>
+        <div class="option hour"><span class="check">✓</span> 72 Jam (3 Hari)</div>
+    </div>
+
+    <div class="section">
+        <h2>❌ Opsi Durasi yang SALAH (dalam HARI) - Jangan tampil:</h2>
+        <div class="option day"><span class="wrong">✗</span> 3 Hari</div>
+        <div class="option day"><span class="wrong">✗</span> 7 Hari</div>
+        <div class="option day"><span class="wrong">✗</span> 14 Hari</div>
+        <div class="option day"><span class="wrong">✗</span> 24 Hari</div>
+        <div class="option day"><span class="wrong">✗</span> 30 Hari</div>
+    </div>
+
+    <div class="section">
+        <h2>🔧 Instruksi:</h2>
+        <ol>
+            <li>Buka halaman peminjaman buku di browser</li>
+            <li>Klik tombol <strong>"Pinjam Buku"</strong> pada salah satu buku</li>
+            <li>Pastikan modal yang tampil menampilkan opsi dalam <strong>JAM</strong> (bukan HARI)</li>
+            <li>Jika masih melihat "Hari", lakukan:
+                <ul>
+                    <li>Hard Refresh: <code>Ctrl + Shift + R</code> (Windows) atau <code>Cmd + Shift + R</code> (Mac)</li>
+                    <li>Atau buka browser Incognito/Private untuk test tanpa cache</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <div class="section">
+        <h2>📝 File yang di-update:</h2>
+        <pre>
+✅ resources/views/peminjaman/buku-list.blade.php
+   - Duration options: 3, 6, 12, 24, 72 jam
+   - Label: "Pilih Durasi Peminjaman (Minimal 3 Jam)"
+   - JavaScript selectDuration() menggunakan jam
+
+✅ app/Http/Controllers/PeminjamanController.php
+   - Validasi: in:3,6,12,24,48,72
+   - Kalkulasi: addHours() bukan addDays()
+
+✅ app/Models/Peminjaman.php
+   - Fillable: termasuk 'durasi_jam'
+        </pre>
+    </div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<html>
+<head>
+    <title>Test Rating System</title>
+</head>
+<body>
+<h1>Test Rating System</h1>
+
+<h2>Test Case 1: setRating() function</h2>
+<div id="test1">
+    <div class="rating-input">
+        <i onclick="testSetRating(1)">⭐ 1</i>
+        <i onclick="testSetRating(2)">⭐ 2</i>
+        <i onclick="testSetRating(3)">⭐ 3</i>
+        <i onclick="testSetRating(4)">⭐ 4</i>
+        <i onclick="testSetRating(5)">⭐ 5</i>
+    </div>
+    <input type="hidden" id="rating-value" value="0">
+    <div id="result1"></div>
+</div>
+
+<h2>Test Case 2: Array loop dengan parseInt</h2>
+<div id="test2">
+    <p>Rating dari server: "3" (string)</p>
+    <div id="stars-old" style="border: 1px solid red; padding: 10px; margin: 5px 0;">
+        OLD way (Array): <span id="old-result"></span>
+    </div>
+    <div id="stars-new" style="border: 1px solid green; padding: 10px; margin: 5px 0;">
+        NEW way (loop): <span id="new-result"></span>
+    </div>
+</div>
+
+<script>
+    function testSetRating(rating) {
+        document.getElementById('rating-value').value = parseInt(rating);
+        document.getElementById('result1').innerHTML = 'Rating set to: ' + document.getElementById('rating-value').value + 
+            ' (type: ' + typeof parseInt(rating) + ')';
+        console.log('Rating:', rating, 'Parsed:', parseInt(rating));
+    }
+
+    // Test Array method vs Loop method
+    const ratingFromServer = "3"; // Ini adalah string dari server
+    const ratingParsed = parseInt(ratingFromServer);
+    
+    // OLD WAY (Array.fill) - Bisa error
+    try {
+        const oldStars = Array(parseInt(ratingFromServer)).fill('<i>⭐</i>').join('') + 
+                        Array(5 - parseInt(ratingFromServer)).fill('<i>☆</i>').join('');
+        document.getElementById('old-result').innerHTML = oldStars;
+    } catch (e) {
+        document.getElementById('old-result').innerHTML = 'ERROR: ' + e.message;
+    }
+
+    // NEW WAY (Loop) - Lebih reliable
+    let newStars = '';
+    for (let i = 0; i < ratingParsed; i++) {
+        newStars += '<i>⭐</i>';
+    }
+    for (let i = ratingParsed; i < 5; i++) {
+        newStars += '<i>☆</i>';
+    }
+    document.getElementById('new-result').innerHTML = newStars;
+
+    // Test IIFE way
+    const iifStars = (() => {
+        const rating = parseInt(ratingFromServer);
+        let stars = '';
+        for (let i = 0; i < rating; i++) {
+            stars += '<i>⭐</i>';
+        }
+        for (let i = rating; i < 5; i++) {
+            stars += '<i>☆</i>';
+        }
+        return stars;
+    })();
+
+    console.log('Rating from server (string):', ratingFromServer);
+    console.log('Rating parsed (int):', ratingParsed);
+    console.log('IIFE result:', iifStars);
+</script>
+</body>
+</html>

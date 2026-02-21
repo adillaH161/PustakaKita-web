@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Test Semua Fitur</title>
+    <meta name="base-url" content="/aplikasi-digital/public">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2e8b57; margin-bottom: 30px; }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #2e8b57;
+        }
+        .test-section h2 { color: #333; margin-bottom: 15px; font-size: 1.2em; }
+        button {
+            background: #2e8b57;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px 5px 5px 0;
+        }
+        button:hover { background: #237d42; }
+        .result { margin-top: 10px; padding: 10px; background: white; border-radius: 6px; border-left: 3px solid #ffc107; }
+        .result.success { border-left-color: #2e8b57; background: #f0f8f5; }
+        .result.error { border-left-color: #ef5350; background: #fff5f5; }
+        .links { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+        a {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #2e8b57;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        a:hover { background: #237d42; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🧪 Test Aplikasi - Pinjam & Favorit</h1>
+    
+    <div class="test-section">
+        <h2>1️⃣ Test Pinjam Buku (Endpoint)</h2>
+        <p>Test apakah endpoint pinjam berfungsi dengan benar</p>
+        <button onclick="testPinjam()">Test Pinjam Book ID 1</button>
+        <div id="pinjam-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2️⃣ Test Favorit Page</h2>
+        <p>Test apakah halaman favorit menampilkan buku dengan benar</p>
+        <button onclick="testFavorit()">Buka Halaman Favorit</button>
+        <div id="favorit-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>3️⃣ Test Database Books</h2>
+        <p>Test apakah buku dari database terambil dengan benar</p>
+        <button onclick="testDatabase()">Check Database Books</button>
+        <div id="db-result"></div>
+    </div>
+    
+    <div class="links">
+        <a href="/aplikasi-digital/public/index">📚 Lihat Semua Buku</a>
+        <a href="/aplikasi-digital/public/favorit">❤️ Halaman Favorit</a>
+        <a href="/aplikasi-digital/public/buku/1">📖 Detail Buku</a>
+    </div>
+</div>
+
+<script>
+const baseUrl = '/aplikasi-digital/public';
+
+async function testPinjam() {
+    const resultDiv = document.getElementById('pinjam-result');
+    resultDiv.innerHTML = '<div class="result">⏳ Testing...</div>';
+    
+    try {
+        // Get CSRF token from page
+        const csrfResp = await fetch(baseUrl + '/csrf-token');
+        const csrfToken = await csrfResp.text();
+        
+        const response = await fetch(baseUrl + '/buku/1/pinjam', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': csrfToken
+            },
+            body: JSON.stringify({ durasi: 7 })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            resultDiv.innerHTML = `<div class="result success">✅ SUCCESS!<br>Message: ${data.message}<br>Peminjaman ID: ${data.peminjaman_id}</div>`;
+        } else {
+            resultDiv.innerHTML = `<div class="result error">❌ FAILED<br>Status: ${response.status}<br>Message: ${data.message}</div>`;
+        }
+    } catch (error) {
+        resultDiv.innerHTML = `<div class="result error">❌ ERROR: ${error.message}</div>`;
+    }
+}
+
+function testFavorit() {
+    window.location.href = baseUrl + '/favorit';
+}
+
+async function testDatabase() {
+    const resultDiv = document.getElementById('db-result');
+    resultDiv.innerHTML = '<div class="result">⏳ Checking database...</div>';
+    
+    try {
+        const response = await fetch(baseUrl + '/api/get-favorites');
+        const data = await response.json();
+        
+        if (data.success) {
+            const count = data.data.favorites.length;
+            resultDiv.innerHTML = `<div class="result success">✅ Database check passed<br>Favorite count: ${count}<br>Favorite IDs: ${data.data.favorites.join(', ')}</div>`;
+        } else {
+            resultDiv.innerHTML = `<div class="result error">❌ Failed: ${data.message}</div>`;
+        }
+    } catch (error) {
+        resultDiv.innerHTML = `<div class="result error">❌ ERROR: ${error.message}</div>`;
+    }
+}
+</script>
+</body>
+</html>
