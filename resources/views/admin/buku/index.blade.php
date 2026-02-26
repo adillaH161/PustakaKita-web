@@ -275,7 +275,17 @@
                         </td>
                         <td>
                             <div class="action-buttons">
-                                <button class="btn-edit" onclick="openEditBukuModal({{ $book->id }}, '{{ addslashes($book->judul) }}', '{{ addslashes($book->pengarang) }}', '{{ addslashes($book->penerbit) }}', '{{ $book->stok }}', '{{ $book->kategori_id }}', '{{ $book->cover }}', '{{ addslashes($book->deskripsi ?? '') }}')"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn-edit" 
+                                    data-buku-id="{{ $book->id }}"
+                                    data-buku-judul="{{ htmlspecialchars($book->judul, ENT_QUOTES, 'UTF-8') }}"
+                                    data-buku-pengarang="{{ htmlspecialchars($book->pengarang, ENT_QUOTES, 'UTF-8') }}"
+                                    data-buku-penerbit="{{ htmlspecialchars($book->penerbit, ENT_QUOTES, 'UTF-8') }}"
+                                    data-buku-stok="{{ $book->stok }}"
+                                    data-buku-kategori="{{ $book->kategori_id }}"
+                                    data-buku-cover="{{ $book->cover }}"
+                                    data-buku-deskripsi="{{ htmlspecialchars($book->deskripsi ?? '', ENT_QUOTES, 'UTF-8') }}">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
                                 <a href="{{ route('admin.chapter.edit', $book->id) }}" class="btn-chapters"><i class="fas fa-book-open"></i> Chapters</a>
                                 <form action="{{ route('admin.deleteBuku', $book->id) }}" method="POST" style="display: inline;" onsubmit="showConfirmModal('Yakin ingin menghapus buku ini?', this); return false;">
                                     @csrf
@@ -453,7 +463,7 @@
             <i class="fas fa-plus-circle" style="color: #d4af37;"></i>
             Tambah Buku Baru
         </h2>
-        <form id="addBukuForm" action="{{ route('admin.addBuku') }}" method="POST" enctype="multipart/form-data">
+        <form id="addBukuForm" action="{{ route('admin.addBuku') }}" method="POST" enctype="multipart/form-data" onsubmit="submitAddBukuForm(event)">
             @csrf
             <div class="form-group">
                 <label for="judul">Judul Buku</label>
@@ -496,8 +506,8 @@
                 <div id="coverPreview" style="margin-top: 15px;"></div>
             </div>
             <div class="form-group">
-                <label for="deskripsi">Deskripsi</label>
-                <textarea id="deskripsi" name="deskripsi" placeholder="Masukkan deskripsi buku"></textarea>
+                <label for="deskripsi">Sinopsis</label>
+                <textarea id="deskripsi" name="deskripsi" placeholder="Masukkan sinopsis atau deskripsi singkat buku"></textarea>
             </div>
             <div class="form-group">
                 <label for="story_file">File Cerita (Optional)</label>
@@ -530,7 +540,7 @@
             <i class="fas fa-edit" style="color: #d4af37;"></i>
             Edit Buku
         </h2>
-        <form id="editBukuForm" method="POST" enctype="multipart/form-data">
+        <form id="editBukuForm" method="POST" enctype="multipart/form-data" onsubmit="submitEditBukuForm(event)">
             @csrf
             @method('PUT')
             <div class="form-group">
@@ -572,8 +582,8 @@
                 <div id="editCoverPreview" style="margin-top: 10px;"></div>
             </div>
             <div class="form-group">
-                <label for="editDeskripsi">Deskripsi</label>
-                <textarea id="editDeskripsi" name="deskripsi"></textarea>
+                <label for="editDeskripsi">Sinopsis</label>
+                <textarea id="editDeskripsi" name="deskripsi" placeholder="Masukkan sinopsis atau deskripsi singkat buku"></textarea>
             </div>
             <div class="form-group">
                 <label for="editStoryFile">File Cerita (Optional)</label>
@@ -720,18 +730,17 @@
     }
 
     function openEditBukuModal(bukuId, judul, pengarang, penerbit, stok, kategoriId, cover, deskripsi) {
-        document.getElementById('editJudul').value = judul;
-        document.getElementById('editPengarang').value = pengarang;
-        document.getElementById('editPenerbit').value = penerbit;
-        document.getElementById('editStok').value = stok;
-        document.getElementById('editKategori').value = kategoriId;
+        // Set form values
+        document.getElementById('editJudul').value = judul || '';
+        document.getElementById('editPengarang').value = pengarang || '';
+        document.getElementById('editPenerbit').value = penerbit || '';
+        document.getElementById('editStok').value = stok || '';
+        document.getElementById('editKategori').value = kategoriId || '';
         document.getElementById('editDeskripsi').value = deskripsi || '';
         document.getElementById('editBukuForm').action = `/admin/buku/${bukuId}`;
         
         // Handle cover preview
-        const coverInput = document.getElementById('editCover');
         const coverPreview = document.getElementById('editCoverPreview');
-        
         if (cover && coverPreview) {
             const coverUrl = `/storage/buku/${cover}`;
             coverPreview.innerHTML = `<img src="${coverUrl}" style="max-width: 100px; max-height: 150px; border-radius: 4px; margin-top: 10px;">`;
@@ -739,21 +748,17 @@
             coverPreview.innerHTML = '';
         }
         
-        // Reset file input
-        if (coverInput) {
-            coverInput.value = '';
-        }
+        // Reset file inputs
+        const coverInput = document.getElementById('editCover');
+        if (coverInput) coverInput.value = '';
         
-        // Reset story file info
         const storyFileInput = document.getElementById('editStoryFile');
-        const storyFileInfo = document.getElementById('editStoryFileInfo');
-        if (storyFileInput) {
-            storyFileInput.value = '';
-        }
-        if (storyFileInfo) {
-            storyFileInfo.style.display = 'none';
-        }
+        if (storyFileInput) storyFileInput.value = '';
         
+        const storyFileInfo = document.getElementById('editStoryFileInfo');
+        if (storyFileInfo) storyFileInfo.style.display = 'none';
+        
+        // Show modal
         document.getElementById('editBukuModal').style.display = 'block';
     }
 
@@ -765,27 +770,52 @@
         event.preventDefault();
         
         const form = document.getElementById('editBukuForm');
+        
+        // Validate form fields before submission
+        const requiredFields = ['editJudul', 'editPengarang', 'editPenerbit', 'editKategori', 'editStok'];
+        let allFieldsValid = true;
+        
+        for (let fieldId of requiredFields) {
+            const element = document.getElementById(fieldId);
+            const value = element ? element.value : '';
+            console.log(`Field ${fieldId}: "${value}" (valid: ${!!value})`);
+            if (!value) {
+                console.warn(`❌ Field ${fieldId} is empty!`);
+                allFieldsValid = false;
+            }
+        }
+        
+        if (!allFieldsValid) {
+            alert('❌ Mohon isi semua field yang wajib diisi:\n- Judul\n- Pengarang\n- Penerbit\n- Kategori\n- Stok');
+            return;
+        }
+        
         const formData = new FormData(form);
         const token = document.querySelector('input[name="_token"]').value;
 
-        // Add _method override for Laravel routing (in case PUT isn't recognized)
-        formData.append('_method', 'PUT');
-
         // Disable submit button
-        const submitBtn = form.querySelector('button[onclick*="submitEditBukuForm"]');
-        if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Loading...';
-        }
+        const submitBtn = form.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Loading...';
 
         // Log FormData contents for debugging
-        console.log('Edit FormData contents:');
+        console.log('📤 FormData being sent:');
+        let dataCount = 0;
         for (let [key, value] of formData.entries()) {
-            console.log(`  ${key}: ${value instanceof File ? `File(${value.name}, ${value.size} bytes)` : value}`);
+            if (value instanceof File) {
+                console.log(`  ${key}: File(${value.name}, ${value.size} bytes)`);
+            } else {
+                console.log(`  ${key}: ${value}`);
+            }
+            dataCount++;
         }
+        console.log(`Total entries: ${dataCount}`);
+
+        console.log(`📨 Sending PUT to: ${form.action}`);
+        console.log('Headers:', { 'X-CSRF-TOKEN': 'present', 'Accept': 'application/json' });
 
         fetch(form.action, {
-            method: 'PUT',
+            method: 'POST',
             headers: {
                 'X-CSRF-TOKEN': token,
                 'Accept': 'application/json'
@@ -794,7 +824,7 @@
             body: formData
         })
         .then(response => {
-            console.log('Response status:', response.status);
+            console.log(`📥 Response status: ${response.status}`);
             
             if (response.status === 419) {
                 alert('⚠️ Session Expired! Silakan refresh halaman dan coba lagi.');
@@ -809,7 +839,7 @@
         .then(result => {
             const { status, data } = result;
             
-            if (status === 201 || status === 200) {
+            if (status === 200 || status === 201 || data.success) {
                 // Success
                 alert('✅ ' + data.message);
                 closeEditBukuModal();
@@ -817,40 +847,27 @@
                 setTimeout(() => location.reload(), 500);
             } else if (status === 422) {
                 // Validation error
-                console.error('Validation errors object:', data.errors);
                 let errorMsg = 'Validasi gagal:\n\n';
-                
-                if (data.errors && Object.keys(data.errors).length > 0) {
+                if (data.errors) {
                     for (let field in data.errors) {
-                        const messages = Array.isArray(data.errors[field]) 
-                            ? data.errors[field].join('\n  - ') 
-                            : data.errors[field];
-                        errorMsg += `${field}:\n  - ${messages}\n\n`;
+                        errorMsg += `${field}: ${data.errors[field].join(', ')}\n`;
                     }
-                } else if (data.message) {
-                    errorMsg += data.message;
-                } else {
-                    errorMsg += 'Terjadi kesalahan validasi. Silakan cek console untuk detail.\n';
-                    errorMsg += JSON.stringify(data);
                 }
+                console.error('Validation errors:', data.errors);
                 alert(errorMsg);
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = 'Simpan Perubahan';
-                }
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Simpan Perubahan';
             } else {
                 throw new Error(data.message || 'Terjadi kesalahan saat menyimpan buku');
             }
         })
         .catch(error => {
-            console.error('Fetch error:', error);
+            console.error('❌ Error:', error);
             if (error.message !== '419 - Page Expired') {
                 alert('❌ Error: ' + error.message);
             }
-            if (submitBtn) {
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Simpan Perubahan';
-            }
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Simpan Perubahan';
         });
     }
 
@@ -865,6 +882,22 @@
             editBukuModal.style.display = 'none';
         }
     }
+
+    document.querySelectorAll('.btn-edit').forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            const bukuId = this.dataset.bukuId;
+            const judul = this.dataset.bukuJudul;
+            const pengarang = this.dataset.bukuPengarang;
+            const penerbit = this.dataset.bukuPenerbit;
+            const stok = this.dataset.bukuStok;
+            const kategoriId = this.dataset.bukuKategori;
+            const cover = this.dataset.bukuCover;
+            const deskripsi = this.dataset.bukuDeskripsi;
+            
+            openEditBukuModal(bukuId, judul, pengarang, penerbit, stok, kategoriId, cover, deskripsi);
+        });
+    });
 
     document.querySelector('.search-input').addEventListener('keyup', function() {
         const searchTerm = this.value.toLowerCase();

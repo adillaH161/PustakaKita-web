@@ -47,8 +47,8 @@
         .progress-bar {
             height: 100%;
             background: #f2b36d;
-            width: 35%;
-            transition: width 0.3s ease;
+            width: {{ $totalPages > 0 ? round(($page / $totalPages) * 100) : 0 }}%;
+            transition: width 0.5s ease;
         }
 
         .reader-content {
@@ -415,18 +415,29 @@
 
             <!-- CONTROLS -->
             <div class="reader-controls">
-                <button class="btn-control" onclick="previousChapter(); return false;">
-                    <i class="fa-solid fa-chevron-left"></i> Bab Sebelumnya
-                </button>
-                <button class="btn-control" onclick="previousPage(); return false;">
-                    <i class="fa-solid fa-chevron-left"></i> Halaman Sebelumnya
-                </button>
-                <button class="btn-control" onclick="nextPage(); return false;">
-                    Halaman Berikutnya <i class="fa-solid fa-chevron-right"></i>
-                </button>
-                <button class="btn-control" onclick="nextChapter(); return false;">
-                    Bab Selanjutnya <i class="fa-solid fa-chevron-right"></i>
-                </button>
+                @if($page > 1)
+                    <button class="btn-control" onclick="previousChapter(); return false;">
+                        <i class="fa-solid fa-chevron-left"></i> Bab Sebelumnya
+                    </button>
+                    <button class="btn-control" onclick="previousPage(); return false;">
+                        <i class="fa-solid fa-chevron-left"></i> Halaman Sebelumnya
+                    </button>
+                @else
+                    <div style="width: 200px;"></div>
+                @endif
+                
+                @if($page < $totalPages)
+                    <button class="btn-control" onclick="nextPage(); return false;">
+                        Halaman Berikutnya <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                @endif
+                
+                @if($page == $totalPages)
+                    <button class="btn-control" style="opacity: 0.5; cursor: default;" disabled>
+                        <i class="fa-solid fa-check"></i> Halaman Terakhir
+                    </button>
+                @endif
+                
                 <button class="btn-control" onclick="goToMenu(); return false;">
                     <i class="fa-solid fa-home"></i> Kembali
                 </button>
@@ -475,64 +486,42 @@
 </footer>
 
 <script>
-    // Chapter and page management
-    let currentChapter = {{ $chapter ?? 1 }};
+    // Page/Chapter management
     let currentPage = {{ $page ?? 1 }};
-    const totalChapters = {{ $totalChapters ?? 4 }};
-    const pagesPerChapter = {{ $pagesPerChapter ?? 15 }};
+    const totalPages = {{ $totalPages ?? 1 }};
     const bookId = {{ $bookId ?? 1 }};
     
-    // Chapter data from server - properly formatted
-    const chapters = {
-        @if(!empty($chapters) && is_array($chapters))
-            @foreach($chapters as $chNum => $chapter) 
-                {{ $chNum }}: { 
-                    title: {!! json_encode($chapter['judul'] ?? 'Halaman ' . $chNum) !!},
-                    content: {!! json_encode($chapter['konten'] ?? '') !!},
-                    startPage: {{ ($chNum - 1) * 15 + 1 }} 
-                },
-            @endforeach
-        @else
-            1: { 
-                title: {!! json_encode($chapterTitle ?? 'Halaman 1') !!}, 
-                content: {!! json_encode($chapterContent ?? '') !!}, 
-                startPage: 1 
-            },
-        @endif
-    };
-
-    // Debug log
-    console.log('Chapters loaded:', chapters);
-    console.log('Current chapter:', currentChapter);
-    console.log('Current page:', currentPage);
-    console.log('Total chapters:', totalChapters);
+    console.log('Current Page:', currentPage);
+    console.log('Total Pages:', totalPages);
+    console.log('Book ID:', bookId);
 
     function nextPage() {
-        if (currentPage < pagesPerChapter) {
-            currentPage++;
-            updatePageDisplay();
-            showNotification(`Halaman ${currentPage} dari ${pagesPerChapter} (Bab ${currentChapter})`);
+        if (currentPage < totalPages) {
+            // Navigate to next page with query parameter
+            window.location.href = `{{ route('buku.read', $bookId ?? 1) }}?page=${currentPage + 1}`;
+        } else if (currentChapter < totalChapters) {
+            // Go to next chapter
+            window.location.href = `{{ route('buku.read', $bookId ?? 1) }}?page=1&chapter=${currentChapter + 1}`;
         } else {
-            showNotification('Ini halaman terakhir bab ini. Lanjut ke bab berikutnya?');
-        }
+            showNotification('Anda sudah mencapai halaman terakhir buku');        }
     }
 
     function previousPage() {
         if (currentPage > 1) {
-            currentPage--;
-            updatePageDisplay();
-            showNotification(`Halaman ${currentPage} dari ${pagesPerChapter} (Bab ${currentChapter})`);
+            // Navigate to previous page with query parameter
+            window.location.href = `{{ route('buku.read', $bookId ?? 1) }}?page=${currentPage - 1}`;
+        } else if (currentChapter > 1) {
+            // Go to last page of previous chapter
+            window.location.href = `{{ route('buku.read', $bookId ?? 1) }}?page=1&chapter=${currentChapter - 1}`;
         } else {
-            showNotification('Ini halaman pertama bab ini.');
+            showNotification('Anda sudah di halaman pertama buku');
         }
     }
 
     function nextChapter() {
         if (currentChapter < totalChapters) {
-            currentChapter++;
-            currentPage = 1;
-            fetchAndUpdateChapter();
-            showNotification(`Loading Bab ${currentChapter}...`);
+            // Navigate to next chapter (page 1)
+            window.location.href = `{{ route('buku.read', $bookId ?? 1) }}?page=1&chapter=${currentChapter + 1}`;
         } else {
             showNotification('Ini bab terakhir dari buku ini. Terima kasih telah membaca!');
         }
@@ -540,85 +529,14 @@
 
     function previousChapter() {
         if (currentChapter > 1) {
-            currentChapter--;
-            currentPage = 1;
-            fetchAndUpdateChapter();
-            showNotification(`Loading Bab ${currentChapter}...`);
+            // Navigate to previous chapter (page 1)
+            window.location.href = `{{ route('buku.read', $bookId ?? 1) }}?page=1&chapter=${currentChapter - 1}`;
         } else {
             showNotification('Ini bab pertama dari buku ini.');
         }
     }
 
-    function fetchAndUpdateChapter() {
-        fetch(`/api/buku/${bookId}/chapter/${currentChapter}`)
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    updatePageDisplay(data.content, data.title);
-                    showNotification(`Bab ${currentChapter} dimuat`);
-                } else {
-                    showNotification('Gagal memuat chapter: ' + data.message);
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                showNotification('Gagal memuat chapter');
-            });
-    }
 
-    function updatePageDisplay(newContent = null, newTitle = null) {
-        // Update chapter header
-        const chapterHeader = document.querySelector('.chapter-header');
-        if (chapterHeader) {
-            if (newTitle) {
-                chapterHeader.textContent = newTitle;
-            } else if (chapters[currentChapter]) {
-                chapterHeader.textContent = `${chapters[currentChapter].title}`;
-            } else {
-                chapterHeader.textContent = `Halaman ${currentChapter}`;
-            }
-        }
-        
-        // Update page content
-        const pageContent = document.querySelector('.page-content');
-        if (pageContent) {
-            // Prioritize newContent (from AJAX), otherwise use chapters object
-            if (newContent) {
-                pageContent.innerHTML = newContent;
-            } else if (chapters[currentChapter] && chapters[currentChapter].content) {
-                // Format content from chapters object
-                const content = chapters[currentChapter].content;
-                // Escape HTML and format into paragraphs
-                const div = document.createElement('div');
-                div.textContent = content;
-                const escapedContent = div.innerHTML;
-                
-                const formatted = escapedContent.split('\n').map(line => {
-                    return line.trim() ? `<p>${line}</p>` : '';
-                }).join('');
-                pageContent.innerHTML = formatted || '<p style="color: #999;">Konten kosong.</p>';
-            } else {
-                pageContent.innerHTML = '<p style="color: #999; text-align: center;">Konten tidak tersedia.</p>';
-            }
-        }
-        
-        // Update page info
-        const pageNav = document.querySelector('.page-navigation');
-        if (pageNav) {
-            const totalPages = pagesPerChapter;
-            const progress = Math.round(((currentChapter - 1) * pagesPerChapter + currentPage) / (totalChapters * pagesPerChapter) * 100);
-            pageNav.innerHTML = `
-                <div class="page-info">
-                    <span>Bab ${currentChapter} - Halaman ${currentPage}-${currentPage + 1}</span>
-                    <span class="page-indicator">Progress: ${progress}%</span>
-                </div>
-                <span style="color: #999;">{{ $buku['judul'] ?? 'Judul Buku' }}</span>
-            `;
-        }
-        
-        // Smooth scroll to top
-        document.querySelector('.book-page').scrollIntoView({ behavior: 'smooth' });
-    }
 
     function showNotification(message) {
         // Create notification element

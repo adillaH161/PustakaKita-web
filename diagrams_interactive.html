@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Diagrams - Sistem Peminjaman Buku Digital</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        header h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .diagram-grid {
+            display: grid;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .diagram-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .diagram-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .diagram-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            font-weight: bold;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .diagram-header-emoji {
+            font-size: 1.5em;
+        }
+        
+        .diagram-content {
+            padding: 30px;
+            overflow-x: auto;
+            background: #fafafa;
+        }
+        
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        table th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        table tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .status-✅ {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .legend {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .legend h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .legend-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .legend-item {
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+        
+        .legend-item strong {
+            color: #667eea;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .nav-tabs button {
+            padding: 10px 20px;
+            border: 2px solid #ddd;
+            background: white;
+            color: #667eea;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-tabs button:hover,
+        .nav-tabs button.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+        }
+        
+        .grid-full {
+            grid-template-columns: 1fr;
+        }
+        
+        footer {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .diagram-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .legend-items {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .description {
+            background: #f0f7ff;
+            padding: 15px;
+            border-left: 4px solid #667eea;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            line-height: 1.6;
+        }
+        
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Diagrams Sistem Peminjaman Buku Digital</h1>
+            <p>Use Case, Activity, Flowchart, DFD, ERD & Sequence Diagrams</p>
+        </header>
+
+        <div class="legend">
+            <h2>📖 Legenda & Penjelasan</h2>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <strong>👤 User:</strong> Pengguna aplikasi yang dapat meminjam buku
+                </div>
+                <div class="legend-item">
+                    <strong>👨‍💼 Admin:</strong> Pengelola sistem yang approve/reject peminjaman
+                </div>
+                <div class="legend-item">
+                    <strong>👨‍💻 Petugas:</strong> Staff yang proses pengembalian buku
+                </div>
+                <div class="legend-item">
+                    <strong>🟡 Menunggu:</strong> Status peminjaman menunggu persetujuan admin
+                </div>
+                <div class="legend-item">
+                    <strong>🟢 Dipinjam:</strong> Buku sedang dipinjam oleh user
+                </div>
+                <div class="legend-item">
+                    <strong>🟢 Dikembalikan:</strong> Buku sudah dikembalikan
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="active" onclick="showDiagram('all')">📊 Semua Diagram</button>
+            <button onclick="showDiagram('usecase')">🎯 Use Case</button>
+            <button onclick="showDiagram('activity')">⚡ Activity</button>
+            <button onclick="showDiagram('flowchart')">🔄 Flowchart</button>
+            <button onclick="showDiagram('dataflow')">📡 Data Flow</button>
+            <button onclick="showDiagram('erd')">🗄️ ERD</button>
+            <button onclick="showDiagram('sequence')">📋 Sequence</button>
+        </div>
+
+        <div class="diagram-grid grid-full" id="diagramContainer">
+            <!-- USE CASE DIAGRAM -->
+            <div class="diagram-card" data-diagram="usecase">
+                <div class="diagram-header">
+                    <span class="diagram-header-emoji">🎯</span>
+                    <span>1. USE CASE DIAGRAM</span>
+                </div>
+                <div class="diagram-content">
+                    <div class="description">
+                        Menunjukkan semua fitur/use case yang bisa dilakukan oleh setiap aktor (User, Admin, Petugas)
+                    </div>
+                    <div class="mermaid">
+graph TB
+    System["Sistem Peminjaman Buku Digital"]
+    
+    User["👤 User"]
+    Admin["👨‍💼 Admin"]
+    Petugas["👨‍💻 Petugas"]
+    
+    UC1["📚 Lihat Daftar Buku"]
+    UC2["❤️ Tambah Favorit"]
+    UC3["🔖 Pinjam Buku"]
+    UC4["📖 Lihat Riwayat Peminjaman"]
+    UC5["📋 Lihat Kode Peminjaman"]
+    UC6["⏱️ Lihat Countdown Timer"]
+    
+    UCA1["✅ Approve Peminjaman"]
+    UCA2["❌ Reject Peminjaman"]
+    UCA3["🔄 Proses Pengembalian"]
+    UCA4["💰 Hitung Denda"]
+    UCA5["📚 Kelola Buku"]
+    UCA6["👥 Kelola User"]
+    UCA7["👔 Kelola Petugas"]
+    UCA8["📂 Kelola Kategori"]
+    UCA9["📊 Lihat Dashboard"]
+    
+    UCP1["🔄 Proses Pengembalian"]
+    UCP2["💰 Input Denda"]
+    UCP3["📝 Lihat List Pengembalian"]
+    
+    User -->|perform| UC1
+    User -->|perform| UC2
+    User -->|perform| UC3
+    User -->|perform| UC4
+    User -->|perform| UC5
+    User -->|perform| UC6
+    
+    Admin -->|perform| UCA1
+    Admin -->|perform| UCA2
+    Admin -->|perform| UCA3
+    Admin -->|perform| UCA4
+    Admin -->|perform| UCA5
+    Admin -->|perform| UCA6
+    Admin -->|perform| UCA7
+    Admin -->|perform| UCA8
+    Admin -->|perform| UCA9
+    
+    Petugas -->|perform| UCP1
+    Petugas -->|perform| UCP2
+    Petugas -->|perform| UCP3
+    Petugas -->|delegated from| Admin
+    
+    style System fill:#e1f5ff
+    style User fill:#c8e6c9
+    style Admin fill:#fff9c4
+    style Petugas fill:#f8bbd0
+                    </div>
+                </div>
+            </div>
+
+            <!-- DFD LEVEL 0 -->
+            <div class="diagram-card" data-diagram="dataflow">
+                <div class="diagram-header">
+                    <span class="diagram-header-emoji">📡</span>
+                    <span>2. DFD LEVEL 0</span>
+                </div>
+                <div class="diagram-content">
+                    <div class="description">
+                        Perjalanan data dari aktor eksternal melalui sistem ke database
+                    </div>
+                    <div class="mermaid">
+graph LR
+    User["👤 User"]
+    Admin["👨‍💼 Admin"]
+    Petugas["👨‍💻 Petugas"]
+    System["🖥️ Sistem Peminjaman Buku<br/><br/>Level 0"]
+    DB["💾 Database"]
+    
+    User -->|1. Request Peminjaman| System
+    Admin -->|2. Manage Peminjaman| System
+    Petugas -->|3. Proses Pengembalian| System
+    System -->|Laporan Data| Admin
+    System -->|Riwayat Peminjaman| User
+    System -->|Status Pengembalian| Petugas
+    System -->|Read/Write| DB
+    DB -->|Query Response| System
+    
+    style System fill:#fff3cd
+    style DB fill:#f8d7da
+    style User fill:#d4edda
+    style Admin fill:#fff3cd
+    style Petugas fill:#d1ecf1
+                    </div>
+                </div>
+            </div>
+
+            <!-- DFD LEVEL 1 -->
+            <div class="diagram-card" data-diagram="dataflow">
+                <div class="diagram-header">
+                    <span class="diagram-header-emoji">📡</span>
+                    <span>3. DFD LEVEL 1 (Detail Processes)</span>
+                </div>
+                <div class="diagram-content">
+                    <div class="description">
+                        Rincian proses dan aliran data di setiap modul sistem
+                    </div>
+                    <div class="mermaid">
+graph TB
+    subgraph Users["User Interface"]
+        UI1["📱 User UI"]
+        UI2["🖥️ Admin UI"]
+        UI3["🖥️ Petugas UI"]
+    end
+    
+    subgraph Processes["Data Processing"]
+        P1["⚙️ P1.0 Auth & Login"]
+        P2["⚙️ P2.0 Manajemen Peminjaman"]
+        P3["⚙️ P3.0 Manajemen Pengembalian"]
+        P4["⚙️ P4.0 Generate Kode & Denda"]
+        P5["⚙️ P5.0 Manajemen Master Data"]
+    end
+    
+    subgraph Storage["Data Storage"]
+        D1[(Users)]
+        D2[(Buku)]
+        D3[(Kategori)]
+        D4[(Peminjaman)]
+        D5[(Ulasan)]
+    end
+    
+    UI1 -->|credentials| P1
+    UI1 -->|pinjam request| P2
+    UI1 -->|view history| P2
+    
+    UI2 -->|credentials| P1
+    UI2 -->|approve/reject| P2
+    UI2 -->|manage| P5
+    UI2 -->|proses kembali| P3
+    
+    UI3 -->|credentials| P1
+    UI3 -->|input return| P3
+    UI3 -->|view queue| P3
+    
+    P1 -->|validate| D1
+    P2 -->|read/write| D1
+    P2 -->|read/write| D4
+    P2 -->|read| D2
+    
+    P3 -->|read/write| D4
+    P3 -->|write| D1
+    
+    P4 -->|generate| D4
+    P4 -->|read| D4
+    
+    P5 -->|CRUD| D1
+    P5 -->|CRUD| D2
+    P5 -->|CRUD| D3
+    
+    style Processes fill:#fff3cd
+    style Storage fill:#f8d7da
+    style Users fill:#d4edda
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACTIVITY DIAGRAM USER -->
+            <div class="diagram-card" data-diagram="activity">
+                <div class="diagram-header">
+                    <span class="diagram-header-emoji">⚡</span>
+                    <span>4. ACTIVITY DIAGRAM - USER (Peminjaman)</span>
+                </div>
+                <div class="diagram-content">
+                    <div class="description">
+                        Alur aktivitas user dari browse buku hingga pengembalian
+                    </div>
+                    <div class="mermaid">
+stateDiagram-v2
+    [*] --> BukaBrowser: Klik Aplikasi
+    
+    BukaBrowser --> Login: Akses ke /
+    Login --> Dashboard: Login? Tidak
+    Login --> Dashboard: Login Berhasil
+    
+    Dashboard --> LihatBuku: Klik Menu Buku
+    LihatBuku --> DetailBuku: Klik Detail Buku
+    DetailBuku --> TentukanDurasi: Klik "Pinjam Buku"
+    
+    TentukanDurasi --> SelectDuration: Pilih Durasi
+    SelectDuration --> Konfirmasi: 3/7/14 Hari?
+    
+    Konfirmasi --> Submit: Klik Kirim Permintaan
+    Submit --> Loading: Tunggu...
+    
+    Loading --> Success: Berhasil!
+    Success --> Riwayat: User Lihat Riwayat
+    
+    Riwayat --> StatusMenunggu: Status: ⏳ Menunggu
+    StatusMenunggu --> Notifikasi: Admin Approve?
+    Notifikasi --> StatusDipinjam: Status: 📖 Dipinjam
+    
+    StatusDipinjam --> CountdownTimer: Lihat Countdown
+    CountdownTimer --> Baca: Baca/Download Buku
+    
+    Baca --> Pengembalian: Selesai Baca
+    Pengembalian --> Kembali: Kembalikan Buku?
+    Kembali --> JadwalKembali: Atur Tanggal Kembali
+    
+    JadwalKembali --> Proses: Proses Pengembalian (Petugas)
+    Proses --> DikembalikanStatus: Status: ✅ Dikembalikan
+    
+    DikembalikanStatus --> Denda: Ada Denda?
+    Denda --> TanpaDenda: Tidak Ada Denda
+    Denda --> AdaDenda: Ada Denda
+    
+    TanpaDenda --> Selesai: Selesai ✓
+    AdaDenda --> BayarDenda: User Bayar Denda
+    BayarDenda --> Selesai
+    
+    Selesai --> [*]
+    
+    style Submit fill:#90EE90
+    style Success fill:#90EE90
+    style Loading fill:#FFD700
+    style Notifikasi fill:#FFD700
+    style StatusMenunggu fill:#FFD700
+    style StatusDipinjam fill:#90EE90
+    style Kembali fill:#FFD700
+    style Denda fill:#FF6B6B
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACTIVITY DIAGRAM ADMIN -->
+            <div class="diagram-card" data-diagram="activity">
+                <div class="diagram-header">
+                    <span class="diagram-header-emoji">⚡</span>
+                    <span>5. ACTIVITY DIAGRAM - ADMIN (Approval & Pengembalian)</span>
+                </div>
+                <div class="diagram-content">
+                    <div class="description">
+                        Alur kerja admin dalam approval dan proses pengembalian
+                    </div>
+                    <div class="mermaid">
+stateDiagram-v2
+    [*] --> Login: Admin Login
+    Login --> Dashboard: Login Berhasil
+    
+    Dashboard --> ViewPeminjaman: Klik Menu Peminjaman
+    
+    ViewPeminjaman --> ListPeminjaman: Lihat Daftar Peminjaman
+    ListPeminjaman --> Filter: Filter Status
+    
+    Filter --> Menunggu: Status = Menunggu
+    Filter --> Dipinjam: Status = Dipinjam
+    Filter --> SudahKembali: Status = Sudah Dikembali
+    
+    Menunggu --> DetailApprove: Klik Detail
+    DetailApprove --> ReviewUser: Review User Info
+    ReviewUser --> ReviewBuku: Review Buku Info
+    
+    ReviewBuku --> Keputusan: Setuju?
+    Keputusan --> Approve: Ya, Approve
+    Keputusan --> Reject: Tidak, Reject
+    
+    Approve --> GenerateKode: Generate Kode (PJ-XXXXX)
+    GenerateKode --> UpdateDB: Update Status = Dipinjam
+    UpdateDB --> Success1: ✅ Approved
+    
+    Reject --> RejectReason: Berikan Alasan
+    RejectReason --> UpdateReject: Update Status = Ditolak
+    UpdateReject --> Success1
+    
+    Success1 --> Dipinjam
+    
+    Dipinjam --> DetailReturn: Klik Detail
+    DetailReturn --> ProcessReturn: Klik "Proses Pengembalian"
+    
+    ProcessReturn --> InputDate: Input Tanggal Kembali
+    InputDate --> CalculateFine: Hitung Otomatis Denda
+    
+    CalculateFine --> OnTime: Tepat Waktu?
+    OnTime --> NoFine: Tidak Ada Denda
+    OnTime --> YesFine: Ada Denda
+    
+    NoFine --> UpdateReturn: Update Status = Dikembalikan
+    YesFine --> InputFine: Catat Denda
+    InputFine --> UpdateReturn
+    
+    UpdateReturn --> Success2: ✅ Dikembalikan
+    Success2 --> SudahKembali
+    
+    SudahKembali --> ViewHistory: Lihat Riwayat
+    ViewHistory --> [*]
+    
+    style Approve fill:#90EE90
+    style Success1 fill:#90EE90
+    style UpdateReturn fill:#90EE90
+    style Success2 fill:#90EE90
+    style Reject fill:#FF6B6B
+    style YesFine fill:#FFA500
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACTIVITY DIAGRAM PETUGAS -->
+            <div class="diagram-card" data-diagram="activity">
+                <div class="diagram-header">
+                    <span class="diagram-header-emoji">⚡</span>
+                    <span>6. ACTIVITY DIAGRAM - PETUGAS (Pengembalian)</span>
+                </div>
+                <div class="diagram-content">
+                    <div class="description">
+                        Alur aktivitas petugas dalam proses pengembalian fisik buku
+                    </div>
+                    <div class="mermaid">
+stateDiagram-v2
+    [*] --> Login: Petugas Login
+    Login --> Dashboard: Login Berhasil
+    
+    Dashboard --> ViewQueue: Klik Menu Pengembalian
+    
+    ViewQueue --> ListReturnQueue: Lihat Queue Pengembalian
+    ListReturnQueue --> Filter: Filter Status
+    
+    Filter --> MenunghuFisik: Buku Menunggu Pengambilan
+    Filter --> UpdatedReturn: Lihat Update Pengembalian
+    
+    MenunghuFisik --> ScanBarcode: Scan Barcode/QR Code
+    ScanBarcode --> ValidateBook: Validasi Buku?
+    
+    ValidateBook --> BookFound: Buku Terverifikasi
+    ValidateBook --> BookNotFound: Buku Tidak Cocok
+    
+    BookNotFound --> RescanBarcode: Scan Ulang
+    RescanBarcode --> ScanBarcode
+    
+    BookFound --> InputReturnDate: Input Tanggal Kembali
+    InputReturnDate --> CalculateDays: Sistem Hitung Hari
+    
+    CalculateDays --> CheckDeadline: Tepat Waktu?
+    
+    CheckDeadline --> OnTime: Ya, Tepat Waktu
+    CheckDeadline --> Late: Tidak, Terlambat
+    
+    OnTime --> RecordReturn: Catat Pengembalian
+    Late --> CalculateFine: Hitung Denda (per hari)
+    
+    CalculateFine --> OptionalFine: Input Fine?
+    OptionalFine --> RecordReturn
+    
+    RecordReturn --> UpdateInventory: Update Stok Buku
+    UpdateInventory --> PrintReceipt: Cetak Bukti
+    
+    PrintReceipt --> GiveReceipt: Serahkan ke User
+    GiveReceipt --> NextQueue: Ada Queue Berikutnya?
+    
+    NextQueue --> ListReturnQueue
+    NextQueue --> FinishShift: Selesai Shift
+    
+    FinishShift --> [*]
+    
+    style RecordReturn fill:#90EE90
+    style UpdateInventory fill:#90EE90
+    style PrintReceipt fill:#90EE90
+    style GiveReceipt fill:#90EE90
+    style Late fill:#FF6B6B
+    style CalculateFine fill:#FFA500
+                    </div>
+                </div>
+            </div>
+
+            <!-- FLOWCHART USER -->
+            <div class="diagram-card" data-diagram="flowchart">
+                <div class="diagram-header">
+                    <span class="diagram-header-emoji">🔄</span>
+                    <span>7. FLOWCHART - USER (Peminjaman Buku)</span>
+                </div>
+                <div class="diagram-content">
+                    <div class="description">
+                        Diagram alir peminjaman buku dari sisi user dengan decision points
+                    </div>
+                    <div class="mermaid">
+flowchart TD
+    Start([👤 User]) --> Browse["📚 Browse Buku"]
+    Browse --> Select{"Pilih Buku"}
+    
+    Select -->|Ya| Detail["📖 Lihat Detail Buku"]
+    Select -->|Tidak| Browse
+    
+    Detail --> Question{"Ingin Pinjam?"}
+    Question -->|Tidak| Browse
+    Question -->|Ya| Modal["📋 Modal Peminjaman Muncul"]
+    
+    Modal --> SelectDays["⏱️ Pilih Durasi<br/>(3/7/14 hari)"]
+    SelectDays --> Confirm["✓ Konfirmasi"]
+    
+    Confirm --> Submit["📤 Kirim Request"]
+    Submit --> Loading["⏳ Loading..."]
+    
+    Loading --> Success{"Berhasil?"}
+    Success -->|Error| Browse
+    Success -->|Ya| Success_Msg["✅ Berhasil!"]
+    
+    Success_Msg --> History["📋 Lihat Riwayat<br/>Status: Menunggu"]
+    
+    History --> Wait["⏳ Tunggu Admin<br/>Approve"]
+    Wait --> Notif{"Admin<br/>Approve?"}
+    
+    Notif -->|Reject| Rejected["❌ Ditolak"]
+    Notif -->|Approve| Approved["✅ Dipinjam"]
+    
+    Approved --> Timer["⏱️ Countdown Timer"]
+    Timer --> Read["📖 Baca Buku"]
+    
+    Read --> Finish["✓ Selesai Baca"]
+    Finish --> Return["📤 Ajukan Pengembalian"]
+    
+    Return --> ReturnDate["📅 Input Tanggal Kembali"]
+    ReturnDate --> ReturnSubmit["📬 Kirim Pengembalian"]
+    
+    ReturnSubmit --> Wait2["⏳ Tunggu Petugas<br/>Proses"]
+    
+    Wait2 --> Complete["✅ Status: Dikembalikan"]
+    Complete --> CheckFine{"Ada Denda?"}
+    
+    CheckFine -->|Ya| Fine["💰 Bayar Denda"]
+    CheckFine -->|Tidak| End(["✓ Selesai"])
+    
+    Fine --> Payment["💳 Pembayaran"]
+    Payment --> End
+    
+    Rejected --> Browse
+    
+    style Start fill:#90EE90
+    style End fill:#90EE90
+    style Success_Msg fill:#90EE90
+    style Approved fill:#87CEEB
+    style Complete fill:#90EE90
+    style Fine fill:#FF6B6B
+    style Rejected fill:#FF6B6B
+    style Loading fill:#FFD700
+    style Wait fill:#FFD700
+    style Wait2 fill:#FFD700
+                    </div>
+                </div>
+            </div>
+
+            <!-- FLOWCHART ADMIN -->
+            <div class="diagram-card" data-diagram="flowchart">
+                <div class="diagram-header">
+                    <span class="diagram-header-emoji">🔄</span>
+                    <span>8. FLOWCHART - ADMIN (Approval & Pengembalian)</span>
+                </div>
+                <div class="diagram-content">
+                    <div class="description">
+                        Alir kerja admin dalam persetujuan dan penanganan pengembalian
+                    </div>
+                    <div class="mermaid">
+flowchart TD
+    Start([👨‍💼 Admin]) --> Dashboard["📊 Dashboard"]
+    Dashboard --> Menu{"Menu Pilihan"}
+    
+    Menu -->|Peminjaman| Pinjam["📚 Kelola Peminjaman"]
+    Menu -->|Pengembalian| Return["🔄 Kelola Pengembalian"]
+    Menu -->|Master| Master["⚙️ Master Data"]
+    
+    Pinjam --> ViewList["📋 Lihat Daftar Peminjaman"]
+    ViewList --> Filter{"Filter Status"}
+    
+    Filter -->|Menunggu| Waiting["Peminjaman Menunggu"]
+    Filter -->|Dipinjam| Borrowed["Peminjaman Aktif"]
+    
+    Waiting --> SelectRequest["Pilih Request"]
+    SelectRequest --> ViewDetail["👁️ Lihat Detail User & Buku"]
+    
+    ViewDetail --> Review{"Review<br/>Request"}
+    Review -->|Tidak| Reject["❌ Reject"]
+    Review -->|Ya| Approve["✅ Approve"]
+    
+    Approve --> GenerateCode["🔑 Generate Kode<br/>(PJ-XXXXX)"]
+    GenerateCode --> UpdateStatus1["✏️ Update Status<br/>= Dipinjam"]
+    UpdateStatus1 --> Notify1["📧 Notifikasi User"]
+    Notify1 --> Waiting
+    
+    Reject --> RejectReason["📝 Alasan Penolakan"]
+    RejectReason --> UpdateStatus2["✏️ Update Status<br/>= Ditolak"]
+    UpdateStatus2 --> Notify2["📧 Notifikasi User"]
+    Notify2 --> Waiting
+    
+    Borrowed --> SelectReturn["Pilih Buku Dikembalikan"]
+    SelectReturn --> ConfirmReturn["🔄 Proses Pengembalian"]
+    
+    ConfirmReturn --> InputDate["📅 Input Tanggal Kembali"]
+    InputDate --> CalcFine["🧮 Hitung Denda Otomatis"]
+    
+    CalcFine --> CheckFine{"Terlambat?"}
+    CheckFine -->|Tidak| NoFine["Tidak Ada Denda"]
+    CheckFine -->|Ya| YesFine["💰 Ada Denda"]
+    
+    NoFine --> FinalUpdate["✏️ Update Status<br/>= Dikembalikan"]
+    YesFine --> RecordFine["📝 Catat Denda"]
+    RecordFine --> FinalUpdate
+    
+    FinalUpdate --> Notify3["📧 Notifikasi User"]
+    Notify3 --> Borrowed
+    
+    Master --> ManageUsers["👥 Kelola Users"]
+    ManageUsers --> ManageBooks["📚 Kelola Buku"]
+    ManageBooks --> ManageStaff["👔 Kelola Petugas"]
+    ManageStaff --> Dashboard
+    
+    style Start fill:#FFD700
+    style Approve fill:#90EE90
+    style Reject fill:#FF6B6B
+    style FinalUpdate fill:#90EE90
+    style YesFine fill:#FFA500
+    style GenerateCode fill:#87CEEB
+                    </div>
+                </div>
+            </div>
+
+            <!-- FLOWCHART PETUGAS -->
+            <div class="diagram-card" data-diagram="flowchart">
+                <div class="diagram-header">
+                    <span class="diagram-header-emoji">🔄</span>
+                    <span>9. FLOWCHART - PETUGAS (Proses Pengembalian)</span>
+                </div>
+                <div class="diagram-content">
+                    <div class="description">
+                        Alir kerja petugas dalam pemrosesan pengembalian fisik buku
+                    </div>
+                    <div class="mermaid">
+flowchart TD
+    Start([👨‍💻 Petugas]) --> Dashboard["📊 Dashboard"]
+    Dashboard --> ViewQueue["📋 Lihat Queue Pengembalian"]
+    
+    ViewQueue --> QueueList["📑 Daftar Buku Kembali"]
+    QueueList --> Select["Pilih Peminjaman"]
+    
+    Select --> ScanBarcode["📱 Scan Barcode/QR"]
+    ScanBarcode --> Validate{"Barcode<br/>Cocok?"}
+    
+    Validate -->|Tidak| RescanBarcode["❌ Tidak Cocok<br/>Scan Ulang"]
+    RescanBarcode --> ScanBarcode
+    
+    Validate -->|Ya| BookInfo["✓ Buku Terverifikasi"]
+    BookInfo --> InputReturnDate["📅 Input Tanggal Kembali"]
+    
+    InputReturnDate --> CalcDays["🧮 Hitung Hari Peminjaman"]
+    CalcDays --> CheckDeadline{"Tepat<br/>Waktu?"}
+    
+    CheckDeadline -->|Ya| OnTime["✓ Tepat Waktu<br/>Tidak Ada Denda"]
+    CheckDeadline -->|Tidak| Late["⚠️ Terlambat"]
+    
+    Late --> CalcFine["🧮 Hitung Denda<br/>Rp 50.000/hari"]
+    CalcFine --> InputFine["💰 Input Jumlah Denda"]
+    
+    OnTime --> RecordData["💾 Catat Pengembalian"]
+    InputFine --> RecordData
+    
+    RecordData --> UpdateInventory["📦 Update Stok Buku"]
+    UpdateInventory --> PrintReceipt["🖨️ Cetak Bukti"]
+    
+    PrintReceipt --> GiveReceipt["✋ Serahkan ke User"]
+    GiveReceipt --> MarkDone["✅ Tandai Selesai"]
+    
+    MarkDone --> NextQueue{"Ada Queue<br/>Berikutnya?"}
+    
+    NextQueue -->|Ya| QueueList
+    NextQueue -->|Tidak| EndShift["🏁 Akhir Shift"]
+    
+    EndShift --> GenerateReport["📊 Generate Laporan<br/>Pengembalian"]
+    GenerateReport --> SubmitReport["📤 Kirim ke Admin"]
+    SubmitReport --> End(["✓ Selesai"])
+    
+    style Start fill:#F8BBD0
+    style OnTime fill:#90EE90
+    style Late fill:#FF6B6B
+    style BookInfo fill:#87CEEB
+    style MarkDone fill:#90EE90
+    style End fill:#90EE90
+    style PrintReceipt fill:#90EE90
+                    </div>
+                </div>
+            </div>
+
+            <!-- ERD -->
+            <div class="diagram-card" data-diagram="erd">
+                <div class="diagram-header">
+                    <span class="diagram-header-emoji">🗄️</span>
+                    <span>10. ERD (ENTITY RELATIONSHIP DIAGRAM)</span>
+                </div>
+                <div class="diagram-content">
+                    <div class="description">
+                        Struktur database dan relasi antar tabel
+                    </div>
+                    <div class="mermaid">
+erDiagram
+    USERS ||--o{ PEMINJAMAN : has
+    USERS ||--o{ ULASAN : writes
+    USERS ||--o{ KATEGORI_FAVORIT : marks
+    USERS ||--o{ LIKE_ULASAN : gives
+    USERS ||--o{ RIWAYAT_BACAS : has
+    USERS ||--o{ SESSIONS : creates
+    
+    BUKU ||--o{ PEMINJAMAN : borrowed_through
+    BUKU ||--o{ ULASAN : reviews
+    BUKU ||--o{ RIWAYAT_BACAS : read_on
+    
+    KATEGORI ||--o{ BUKU : contains
+    KATEGORI ||--o{ KATEGORI_FAVORIT : assigned_to
+    
+    ULASAN ||--o{ LIKE_ULASAN : receives
+    ULASAN ||--o{ ULASAN : replies_to
+    
+    USERS {
+        int id PK
+        string name
+        string email UK
+        string password
+        string phone
+        enum role "user, admin, petugas"
+        timestamp email_verified_at
+        string remember_token
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    BUKU {
+        int id PK
+        int kategori_id FK
+        string judul
+        string pengarang
+        text deskripsi
+        int tahun_terbit
+        string file_pdf
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    KATEGORI {
+        int id PK
+        string nama
+        text deskripsi
+        string foto
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    PEMINJAMAN {
+        int id PK
+        int user_id FK
+        int buku_id FK
+        date tanggal_pinjam
+        date tanggal_kembali
+        enum status "menunggu, dipinjam, dikembalikan, ditolak"
+        decimal denda "10,2"
+        string kode
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    ULASAN {
+        int id PK
+        int buku_id FK
+        int user_id FK
+        int rating "1-5"
+        text text
+        int likes_count
+        int parent_id FK
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    KATEGORI_FAVORIT {
+        int id PK
+        int user_id FK
+        int kategori_id FK
+        timestamp created_at
+    }
+    
+    LIKE_ULASAN {
+        int id PK
+        int ulasan_id FK
+        int user_id FK
+        timestamp created_at
+    }
+    
+    SESSIONS {
+        string id PK
+        int user_id FK
+        string ip_address
+        text user_agent
+        longtext payload
+        int last_activity
+    }
+    
+    RIWAYAT_BACAS {
+        int id PK
+        int user_id FK
+        int buku_id FK
+        int page
+        timestamp created_at
+        timestamp updated_at
+    }
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEQUENCE DIAGRAM -->
+            <div class="diagram-card" data-diagram="sequence">
+                <div class="diagram-header">
+                    <span class="diagram-header-emoji">📋</span>
+                    <span>11. SEQUENCE DIAGRAM</span>
+                </div>
+                <div class="diagram-content">
+                    <div class="description">
+                        Urutan interaksi antar komponen untuk alur peminjaman lengkap
+                    </div>
+                    <div class="mermaid">
+sequenceDiagram
+    participant U as 👤 User
+    participant UI as 🖥️ UI
+    participant API as 🔌 API
+    participant DB as 💾 Database
+    participant Admin as 👨‍💼 Admin
+    participant Petugas as 👨‍💻 Petugas
+    
+    U->>UI: 1. Browse Buku & Klik Pinjam
+    UI->>UI: 2. Modal Popup Muncul
+    U->>UI: 3. Pilih Durasi
+    UI->>API: 4. POST /peminjaman/store
+    
+    API->>DB: 5. Create Peminjaman<br/>Status: Menunggu
+    DB-->>API: 6. Record Created (ID: 25)
+    API-->>UI: 7. Success Response
+    UI-->>U: 8. Show Confirmation
+    
+    U->>UI: 9. Lihat Riwayat Peminjaman
+    UI-->>U: 10. Status: ⏳ Menunggu
+    
+    Admin->>UI: 11. Login & Buka Panel
+    UI->>API: 12. GET /admin/peminjaman
+    API->>DB: 13. Fetch All Peminjaman
+    DB-->>API: 14. Return Data
+    API-->>UI: 15. Display List
+    Admin->>UI: 16. Review & Klik Approve
+    
+    UI->>API: 17. POST /admin/peminjaman/25/approve
+    API->>DB: 18. Generate Kode PJ-XXXXX
+    DB->>DB: 19. Update Status: Dipinjam
+    DB-->>API: 20. Success
+    API-->>UI: 21. Return Kode
+    UI-->>Admin: 22. Show Success
+    
+    UI-->>U: 23. Notifikasi: Approved ✅
+    U->>UI: 24. Refresh Riwayat
+    UI-->>U: 25. Status: 📖 Dipinjam<br/>Kode: PJ-XXXXX
+    
+    U->>U: 26. Baca Buku
+    U->>UI: 27. Input Pengembalian
+    UI->>API: 28. POST /pengembalian
+    API->>DB: 29. Create Return Request
+    DB-->>API: 30. Created
+    API-->>UI: 31. Success
+    
+    Petugas->>UI: 32. Login & Buka Queue
+    UI->>API: 33. GET /pengembalian/queue
+    API-->>UI: 34. Display Queue
+    
+    Petugas->>UI: 35. Scan Barcode & Process
+    UI->>API: 36. POST /pengembalian/process
+    API->>DB: 37. Calculate Fine
+    DB->>DB: 38. Update Status: Dikembalikan
+    DB-->>API: 39. Return Fine Amount
+    API-->>UI: 40. Print Receipt
+    Petugas->>Petugas: 41. Print & Give to User
+    
+    UI-->>U: 42. Status: ✅ Dikembalikan<br/>Fine: Rp 0 / Rp 50.000
+                    </div>
+                </div>
+            </div>
+
+            <!-- STATE DIAGRAM -->
+            <div class="diagram-card" data-diagram="sequence">
+                <div class="diagram-header">
+                    <span class="diagram-header-emoji">📊</span>
+                    <span>12. STATE DIAGRAM - Status Peminjaman</span>
+                </div>
+                <div class="diagram-content">
+                    <div class="description">
+                        Perubahan state dari satu status peminjaman ke status lainnya
+                    </div>
+                    <div class="mermaid">
+stateDiagram-v2
+    [*] --> Menunggu: User Pinjam Buku
+    
+    Menunggu --> Dipinjam: Admin Approve
+    Menunggu --> Ditolak: Admin Reject
+    
+    Dipinjam --> Dikembalikan: Petugas Proses<br/>Pengembalian
+    
+    Dikembalikan --> Selesai: Tidak Ada Denda
+    Dikembalikan --> Denda: Ada Denda
+    
+    Denda --> Selesai: User Bayar
+    
+    Ditolak --> [*]: Selesai
+    Selesai --> [*]: Selesai
+    
+    Menunggu -->|Notifikasi| Admin
+    Dipinjam -->|Timer Countdown| User
+    Dikembalikan -->|Bukti Print| User
+    
+    style Menunggu fill:#FFD700
+    style Dipinjam fill:#87CEEB
+    style Dikembalikan fill:#90EE90
+    style Denda fill:#FF6B6B
+    style Ditolak fill:#FF6B6B
+    style Selesai fill:#90EE90
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUMMARY TABLE -->
+            <div class="diagram-card" data-diagram="all">
+                <div class="diagram-header">
+                    <span class="diagram-header-emoji">✅</span>
+                    <span>13. SUMMARY - Aktor & Permissions</span>
+                </div>
+                <div class="diagram-content">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Aktor</th>
+                                    <th>Use Case</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td rowspan="6"><strong>👤 USER</strong></td>
+                                    <td>Lihat Daftar Buku</td>
+                                    <td>Browsing</td>
+                                    <td class="status-✅">✅</td>
+                                </tr>
+                                <tr>
+                                    <td>Tambah Favorit</td>
+                                    <td>Personalisasi</td>
+                                    <td class="status-✅">✅</td>
+                                </tr>
+                                <tr>
+                                    <td>Pinjam Buku</td>
+                                    <td>Core Feature</td>
+                                    <td class="status-✅">✅</td>
+                                </tr>
+                                <tr>
+                                    <td>Lihat Riwayat</td>
+                                    <td>Tracking</td>
+                                    <td class="status-✅">✅</td>
+                                </tr>
+                                <tr>
+                                    <td>Lihat Kode Peminjaman</td>
+                                    <td>Identification</td>
+                                    <td class="status-✅">✅</td>
+                                </tr>
+                                <tr>
+                                    <td>Lihat Countdown</td>
+                                    <td>Awareness</td>
+                                    <td class="status-✅">✅</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="9"><strong>👨‍💼 ADMIN</strong></td>
+                                    <td>Approve Peminjaman</td>
+                                    <td>Approval</td>
+                                    <td class="status-✅">✅</td>
+                                </tr>
+                                <tr>
+                                    <td>Reject Peminjaman</td>
+                                    <td>Control</td>
+                                    <td class="status-✅">✅</td>
+                                </tr>
+                                <tr>
+                                    <td>Proses Pengembalian</td>
+                                    <td>Management</td>
+                                    <td class="status-✅">✅</td>
+                                </tr>
+                                <tr>
+                                    <td>Hitung Denda</td>
+                                    <td>Calculation</td>
+                                    <td class="status-✅">✅</td>
+                                </tr>
+                                <tr>
+                                    <td>Kelola Buku</td>
+                                    <td>Master Data</td>
+                                    <td class="status-✅">✅</td>
+                                </tr>
+                                <tr>
+                                    <td>Kelola User</td>
+                                    <td>Master Data</td>
+                                    <td class="status-✅">✅</td>
+                                </tr>
+                                <tr>
+                                    <td>Kelola Petugas</td>
+                                    <td>Delegation</td>
+                                    <td class="status-✅">✅</td>
+                                </tr>
+                                <tr>
+                                    <td>Kelola Kategori</td>
+                                    <td>Master Data</td>
+                                    <td class="status-✅">✅</td>
+                                </tr>
+                                <tr>
+                                    <td>Lihat Dashboard</td>
+                                    <td>Analytics</td>
+                                    <td class="status-✅">✅</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="3"><strong>👨‍💻 PETUGAS</strong></td>
+                                    <td>Proses Pengembalian</td>
+                                    <td>Execution</td>
+                                    <td class="status-✅">✅</td>
+                                </tr>
+                                <tr>
+                                    <td>Input Denda</td>
+                                    <td>Recording</td>
+                                    <td class="status-✅">✅</td>
+                                </tr>
+                                <tr>
+                                    <td>Lihat Queue Pengembalian</td>
+                                    <td>Monitoring</td>
+                                    <td class="status-✅">✅</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KEY FLOWS TABLE -->
+            <div class="diagram-card" data-diagram="all">
+                <div class="diagram-header">
+                    <span class="diagram-header-emoji">🎯</span>
+                    <span>14. KEY FLOWS SUMMARY</span>
+                </div>
+                <div class="diagram-content">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Proses</th>
+                                    <th>Step Count</th>
+                                    <th>Aktor Utama</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Peminjaman Buku</td>
+                                    <td>8 langkah</td>
+                                    <td>User → Admin</td>
+                                    <td class="status-✅">✅ Complete</td>
+                                </tr>
+                                <tr>
+                                    <td>Persetujuan Admin</td>
+                                    <td>5 langkah</td>
+                                    <td>Admin</td>
+                                    <td class="status-✅">✅ Complete</td>
+                                </tr>
+                                <tr>
+                                    <td>Pengembalian Buku</td>
+                                    <td>9 langkah</td>
+                                    <td>Petugas → User</td>
+                                    <td class="status-✅">✅ Complete</td>
+                                </tr>
+                                <tr>
+                                    <td>Perhitungan Denda</td>
+                                    <td>3 langkah</td>
+                                    <td>System → Petugas</td>
+                                    <td class="status-✅">✅ Complete</td>
+                                </tr>
+                                <tr>
+                                    <td>Master Data Management</td>
+                                    <td>4 langkah</td>
+                                    <td>Admin</td>
+                                    <td class="status-✅">✅ Complete</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p><strong>Created:</strong> 24 February 2026 | <strong>Version:</strong> 1.0 - Complete</p>
+            <p>📊 All Diagrams Ready | ✅ All Components Implemented</p>
+        </footer>
+    </div>
+
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+
+        function showDiagram(type) {
+            const cards = document.querySelectorAll('.diagram-card');
+            const buttons = document.querySelectorAll('.nav-tabs button');
+
+            cards.forEach(card => {
+                if (type === 'all') {
+                    card.style.display = 'block';
+                } else {
+                    const diagrams = card.getAttribute('data-diagram').split(' ');
+                    card.style.display = diagrams.includes(type) ? 'block' : 'none';
+                }
+            });
+
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

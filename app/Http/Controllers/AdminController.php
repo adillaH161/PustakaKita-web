@@ -888,9 +888,13 @@ class AdminController extends Controller
         }
 
         $buku = Buku::with('chapters')->findOrFail($bukuId);
+        $maxPageNumber = $buku->chapters->max('page_number') ?? 0;
+        $nextPageNumber = $maxPageNumber + 1;
 
         return view('admin.buku.edit_chapters', [
             'buku' => $buku,
+            'maxPageNumber' => $maxPageNumber,
+            'nextPageNumber' => $nextPageNumber,
         ]);
     }
 

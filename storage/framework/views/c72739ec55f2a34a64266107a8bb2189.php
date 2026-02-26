@@ -37,9 +37,22 @@
                 <h2><?php echo e($buku->judul); ?></h2>
                 <p class="author">Oleh: <?php echo e($buku->pengarang); ?></p>
                 <p class="category">Kategori: <?php echo e($buku->kategori?->nama ?? 'Uncategorized'); ?></p>
-                <p class="total-chapters">Total Chapter: <?php echo e($buku->chapters->count()); ?></p>
+                <p class="total-chapters">Total Halaman: <?php echo e($buku->chapters->count()); ?></p>
+                <?php if($buku->chapters->count() > 0): ?>
+                    <p class="total-chapters" style="color: #d4af37; font-weight: 600;">Halaman yang ada: <span style="color: #1a3a3a;"><?php echo e($buku->chapters->sortBy('page_number')->pluck('page_number')->implode(', ')); ?></span></p>
+                <?php endif; ?>
             </div>
         </div>
+
+        <!-- Quick Add Next Page Button -->
+        <?php if($nextPageNumber <= 10): ?>
+            <div style="margin-bottom: 20px;">
+                <button class="btn-add-chapter" onclick="prepareNextPage(<?php echo e($nextPageNumber); ?>)">
+                    <i class="fa-solid fa-arrow-right"></i> Tambah Halaman <?php echo e($nextPageNumber); ?>
+
+                </button>
+            </div>
+        <?php endif; ?>
 
         <!-- Add New Chapter Button -->
         <div class="admin-actions">
@@ -73,16 +86,23 @@
 
         <!-- Add Chapter Form (Hidden by default) -->
         <div id="addChapterForm" class="chapter-form" style="display: none;">
-            <h3>Tambah Chapter Baru</h3>
+            <h3>Tambah Halaman Baru</h3>
             <form action="<?php echo e(route('admin.chapter.store', $buku->id)); ?>" method="POST">
                 <?php echo csrf_field(); ?>
                 <div class="form-group">
-                    <label for="page_number">Nomor Chapter/Halaman:</label>
-                    <input type="number" id="page_number" name="page_number" required min="1" class="form-control">
+                    <label for="page_number">Nomor Halaman:</label>
+                    <input type="number" id="page_number" name="page_number" required min="1" max="50" class="form-control" placeholder="Nomor halaman (misalnya: <?php echo e($nextPageNumber); ?>)">
+                    <small style="color: #666; margin-top: 5px; display: block;">
+                        <?php if($maxPageNumber > 0): ?>
+                            Halaman berikutnya yang disarankan: <strong><?php echo e($nextPageNumber); ?></strong>
+                        <?php else: ?>
+                            Mulai dari halaman 1
+                        <?php endif; ?>
+                    </small>
                 </div>
                 <div class="form-group">
-                    <label for="content">Konten:</label>
-                    <textarea id="content" name="content" required rows="10" class="form-control" placeholder="Tulis konten chapter di sini..."></textarea>
+                    <label for="content">Konten Halaman:</label>
+                    <textarea id="content" name="content" required rows="10" class="form-control" placeholder="Tulis konten halaman di sini..."></textarea>
                 </div>
                 <div class="form-actions">
                     <button type="submit" class="btn-save"><i class="fa-solid fa-check"></i> Simpan</button>
@@ -93,12 +113,12 @@
 
         <!-- Chapters List -->
         <div class="chapters-list">
-            <h3>Daftar Chapter</h3>
+            <h3>Daftar Halaman</h3>
             <?php if($buku->chapters->count() > 0): ?>
                 <?php $__currentLoopData = $buku->chapters->sortBy('page_number'); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $chapter): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                     <div class="chapter-item">
                         <div class="chapter-header">
-                            <h4>Chapter <?php echo e($chapter->page_number); ?></h4>
+                            <h4><i class="fa-solid fa-file-text"></i> Halaman <?php echo e($chapter->page_number); ?></h4>
                             <div class="chapter-actions">
                                 <button class="btn-edit" onclick="toggleEditForm(<?php echo e($chapter->id); ?>)">
                                     <i class="fa-solid fa-edit"></i> Edit
@@ -106,7 +126,7 @@
                                 <form action="<?php echo e(route('admin.chapter.delete', $chapter->id)); ?>" method="POST" style="display: inline; margin: 0;">
                                     <?php echo csrf_field(); ?>
                                     <?php echo method_field('DELETE'); ?>
-                                    <button type="submit" class="btn-delete" onclick="return confirm('Hapus chapter ini?')">
+                                    <button type="submit" class="btn-delete" onclick="return confirm('Hapus halaman ini?')">
                                         <i class="fa-solid fa-trash"></i> Hapus
                                     </button>
                                 </form>
@@ -124,7 +144,7 @@
                                 <?php echo csrf_field(); ?>
                                 <?php echo method_field('PUT'); ?>
                                 <div class="form-group">
-                                    <label for="content_<?php echo e($chapter->id); ?>">Konten:</label>
+                                    <label for="content_<?php echo e($chapter->id); ?>">Konten Halaman <?php echo e($chapter->page_number); ?>:</label>
                                     <textarea id="content_<?php echo e($chapter->id); ?>" name="content" required rows="10" class="form-control"><?php echo e($chapter->content); ?></textarea>
                                 </div>
                                 <div class="form-actions">
@@ -136,7 +156,7 @@
                     </div>
                 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
             <?php else: ?>
-                <p class="no-chapters">Belum ada chapter untuk buku ini.</p>
+                <p class="no-chapters">Belum ada halaman untuk buku ini. Gunakan tombol "Tambah Halaman 1" untuk memulai.</p>
             <?php endif; ?>
         </div>
     </div>
@@ -519,6 +539,24 @@
     function toggleEditForm(chapterId) {
         const form = document.getElementById('editForm' + chapterId);
         form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function prepareNextPage(pageNumber) {
+        // Scroll to form
+        const addForm = document.getElementById('addChapterForm');
+        addForm.style.display = 'block';
+        
+        // Auto-fill page number
+        document.getElementById('page_number').value = pageNumber;
+        
+        // Clear content
+        document.getElementById('content').value = '';
+        
+        // Focus on content area
+        document.getElementById('content').focus();
+        
+        // Scroll to form
+        addForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 </script>
 <?php $__env->stopSection(); ?>

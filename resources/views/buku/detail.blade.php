@@ -178,20 +178,57 @@
         }
 
         .sinopsis {
-            margin-bottom: 40px;
+            margin-bottom: 50px;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #2e8b57;
+            background: #fafafa;
+            max-width: 600px;
         }
 
         .sinopsis h3 {
-            font-size: 18px;
-            font-weight: 700;
+            font-size: 16px;
+            font-weight: 600;
             margin-bottom: 15px;
+            color: #333;
+        }
+
+        .sinopsis-content {
+            max-height: 180px;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .sinopsis-content.expanded {
+            max-height: none;
+            overflow: visible;
         }
 
         .sinopsis p {
             font-size: 14px;
-            line-height: 1.8;
+            line-height: 1.7;
             color: #555;
             text-align: justify;
+            margin: 0;
+        }
+
+        .sinopsis-toggle {
+            display: inline-block;
+            background: none;
+            border: none;
+            color: #2e8b57;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            padding: 8px 0;
+            margin-top: 10px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .sinopsis-toggle:hover {
+            color: #1e5a3f;
+            text-decoration: underline;
         }
 
         /* ULASAN SECTION */
@@ -526,7 +563,12 @@
         <!-- SINOPSIS -->
         <div class="sinopsis">
             <h3>Sinopsis</h3>
-            <p>{{ $buku['sinopsis'] }}</p>
+            <div class="sinopsis-content" id="sinopsisContent">
+                <p>{{ $buku['sinopsis'] }}</p>
+            </div>
+            <button class="sinopsis-toggle" id="sinopsisToggle" onclick="toggleSinopsis()" style="display: none;">
+                <span id="toggleText">Selengkapnya</span> <i class="fa-solid fa-chevron-down" style="margin-left: 5px; font-size: 11px;"></i>
+            </button>
         </div>
 
         <!-- ULASAN SECTION -->

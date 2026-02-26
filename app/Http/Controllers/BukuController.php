@@ -117,28 +117,8 @@ class BukuController extends Controller
     {
         $stories = BookStories::getStories();
         
-        // PRIORITY 1: Check dummy data first (for favorit, for you, etc)
-        if (isset($this->bukuData[$id])) {
-            $bookData = $this->bukuData[$id];
-            $buku = [
-                'id' => $bookData['id'],
-                'judul' => $bookData['judul'],
-                'penulis' => $bookData['penulis'],
-                'pengarang' => $bookData['penulis'],
-                'penerbit' => $bookData['penerbit'] ?? '-',
-                'tahun_terbit' => $bookData['tahun_terbit'] ?? date('Y'),
-                'kategori' => $bookData['kategori'] ?? 'Uncategorized',
-                'sinopsis' => $bookData['sinopsis'] ?? $bookData['deskripsi'] ?? '',
-                'deskripsi' => $bookData['deskripsi'] ?? $bookData['sinopsis'] ?? '',
-                'rating' => $bookData['rating'] ?? 4.5,
-                'views' => $bookData['views'] ?? 2000,
-                'pembaca' => 500,
-                'cover' => $bookData['cover'] ?? 'default-book.jpg',
-                'image' => asset($bookData['image'] ?? 'images/default-book.jpg')
-            ];
-        } 
-        // PRIORITY 2: Try to fetch from database
-        elseif ($bukuModel = Buku::with('kategori')->find($id)) {
+        // PRIORITY 1: Try to fetch from database FIRST (for real books)
+        if ($bukuModel = Buku::with('kategori')->find($id)) {
             // Convert Eloquent model to array
             $coverImage = $bukuModel->cover ? asset('storage/buku/' . $bukuModel->cover) : asset('images/default-book.jpg');
             
@@ -168,6 +148,26 @@ class BukuController extends Controller
                 'image' => $coverImage
             ];
         }
+        // PRIORITY 2: Check dummy data (for favorit, for you, etc)
+        elseif (isset($this->bukuData[$id])) {
+            $bookData = $this->bukuData[$id];
+            $buku = [
+                'id' => $bookData['id'],
+                'judul' => $bookData['judul'],
+                'penulis' => $bookData['penulis'],
+                'pengarang' => $bookData['penulis'],
+                'penerbit' => $bookData['penerbit'] ?? '-',
+                'tahun_terbit' => $bookData['tahun_terbit'] ?? date('Y'),
+                'kategori' => $bookData['kategori'] ?? 'Uncategorized',
+                'sinopsis' => $bookData['sinopsis'] ?? $bookData['deskripsi'] ?? '',
+                'deskripsi' => $bookData['deskripsi'] ?? $bookData['sinopsis'] ?? '',
+                'rating' => $bookData['rating'] ?? 4.5,
+                'views' => $bookData['views'] ?? 2000,
+                'pembaca' => 500,
+                'cover' => $bookData['cover'] ?? 'default-book.jpg',
+                'image' => asset($bookData['image'] ?? 'images/default-book.jpg')
+            ];
+        } 
         // PRIORITY 3: Fall back to story data
         elseif (isset($stories[$id])) {
             // Fall back to story data

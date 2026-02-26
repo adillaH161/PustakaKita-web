@@ -1,0 +1,301 @@
+<mxfile host="Electron" modified="2026-02-16T13:15:00.000Z" agent="Mozilla/5.0" version="20.2.0" type="device">
+  <diagram id="user_flow" name="USER FLOWCHART">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1800" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- TITLE -->
+        <mxCell id="title" value="USER ROLE FLOWCHART" style="text;html=1;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;fillColor#d4e6f1;strokeColor#2980b9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="50" y="10" width="1300" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- START -->
+        <mxCell id="start" value="START: User akses aplikasi" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor#fff2cc;strokeColor#f39c12;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="550" y="80" width="200" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- OPEN LANDING PAGE -->
+        <mxCell id="landing" value="Buka Landing Page&#xa;GET /" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor#e1d5e7;strokeColor#9673a6;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="550" y="170" width="200" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge1" edge="1" parent="1" source="start" target="landing">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- CLICK USER LOGIN -->
+        <mxCell id="clickUserLogin" value="Click Tombol User Login" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor#ffe6cc;strokeColor#d79b00;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="550" y="270" width="200" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge2" edge="1" parent="1" source="landing" target="clickUserLogin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- GO TO USER LOGIN PAGE -->
+        <mxCell id="userLoginPage" value="Pergi ke Halaman User Login&#xa;GET /login" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor#d4e6f1;strokeColor#2980b9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="550" y="370" width="200" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge3" edge="1" parent="1" source="clickUserLogin" target="userLoginPage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- INPUT CREDENTIALS -->
+        <mxCell id="inputCreds" value="Input Email &amp; Password" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor#d4e6f1;strokeColor#2980b9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="550" y="470" width="200" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge4" edge="1" parent="1" source="userLoginPage" target="inputCreds">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- SUBMIT LOGIN -->
+        <mxCell id="submitLogin" value="Submit Form Login&#xa;POST /login" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor#d4e6f1;strokeColor#2980b9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="550" y="570" width="200" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge5" edge="1" parent="1" source="inputCreds" target="submitLogin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- CHECK CREDENTIALS -->
+        <mxCell id="checkCreds" value="Validasi Credentials&#xa;Benar?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor#fff2cc;strokeColor#d6b656;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="575" y="670" width="150" height="100" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge6" edge="1" parent="1" source="submitLogin" target="checkCreds">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- SALAH LOGIN -->
+        <mxCell id="wrongCreds" value="Tampil Pesan Error&#xa;Email/Password salah" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor#fadbd8;strokeColor#a93226;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="350" y="690" width="150" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge7" edge="1" parent="1" source="checkCreds" target="wrongCreds">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="720" />
+              <mxPoint x="425" y="690" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- RETRY -->
+        <mxCell id="retry" value="Kembali ke Halaman Login" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor#ffe6cc;strokeColor#d79b00;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="350" y="800" width="150" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge8" edge="1" parent="1" source="wrongCreds" target="retry">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- BACK TO INPUT -->
+        <mxCell id="edge8b" edge="1" parent="1" source="retry" target="inputCreds">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="350" y="500" />
+              <mxPoint x="550" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- BENAR LOGIN -->
+        <mxCell id="correctCreds" value="Session diset&#xa;User ter-autentikasi" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor#e8f8f5;strokeColor#16a085;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="750" y="690" width="150" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge9" edge="1" parent="1" source="checkCreds" target="correctCreds">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="725" y="720" />
+              <mxPoint x="825" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- GO TO USER DASHBOARD -->
+        <mxCell id="userDash" value="Redirect ke Dashboard User&#xa;GET /index" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor#d4e6f1;strokeColor#2980b9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="750" y="800" width="150" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge10" edge="1" parent="1" source="correctCreds" target="userDash">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- USER DASHBOARD MAIN MENU -->
+        <mxCell id="dashMenu" value="Dashboard User Terbuka&#xa;Lihat Menu Utama" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor#e2b6d3;strokeColor#8e44ad;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="750" y="900" width="150" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge11" edge="1" parent="1" source="userDash" target="dashMenu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- MENU CHOICES -->
+        <mxCell id="menuChoice" value="Pilih Menu:&#xa;1. Cari Buku&#xa;2. Buku Saya&#xa;3. Pinjam Buku&#xa;4. Ulasan Saya&#xa;5. Lihat Buku Favorit&#xa;6. Pengaturan Profil&#xa;7. Logout" style="rounded=0;whiteSpace=wrap;html=1;fontSize=9;fillColor#f0f0f0;strokeColor#999999;strokeWidth=1;align=left;" vertex="1" parent="1">
+          <mxGeometry x="550" y="1020" width="250" height="180" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge12" edge="1" parent="1" source="dashMenu" target="menuChoice">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- CARI BUKU FLOW -->
+        <mxCell id="cariBuku" value="Pilih: Cari Buku" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor#fff2cc;strokeColor#f39c12;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="50" y="1050" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="bukuList" value="Tampil Daftar Buku&#xa;GET /buku" style="rounded=1;whiteSpace=wrap;html=1;fontSize=9;fillColor#fff2cc;strokeColor#f39c12;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="1140" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge13" edge="1" parent="1" source="cariBuku" target="bukuList">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="bukuAction" value="Lihat Detail Buku&#xa;Tambah Favorit" style="rounded=1;whiteSpace=wrap;html=1;fontSize=9;fillColor#fff2cc;strokeColor#f39c12;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="1230" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge14" edge="1" parent="1" source="bukuList" target="bukuAction">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- BUKU SAYA FLOW -->
+        <mxCell id="bukuSaya" value="Pilih: Buku Saya" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor#d4e6f1;strokeColor#2980b9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="200" y="1050" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="myBukuList" value="Tampil Buku Saya&#xa;Dipinjam/Dikembalikan" style="rounded=1;whiteSpace=wrap;html=1;fontSize=9;fillColor#d4e6f1;strokeColor#2980b9;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="1140" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge15" edge="1" parent="1" source="bukuSaya" target="myBukuList">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="myBukuAction" value="Lihat Status Peminjaman&#xa;Cara Pengembalian" style="rounded=1;whiteSpace=wrap;html=1;fontSize=9;fillColor#d4e6f1;strokeColor#2980b9;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="1230" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge16" edge="1" parent="1" source="myBukuList" target="myBukuAction">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- PINJAM BUKU FLOW -->
+        <mxCell id="pinjamBuku" value="Pilih: Pinjam Buku" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor#f4cccc;strokeColor#c5221f;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="350" y="1050" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="pinjamForm" value="Pilih Buku &#xa; untuk Dipinjam" style="rounded=1;whiteSpace=wrap;html=1;fontSize=9;fillColor#f4cccc;strokeColor#c5221f;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="1140" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge17" edge="1" parent="1" source="pinjamBuku" target="pinjamForm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="pinjamAction" value="Submit Permintaan&#xa;Pinjam Buku" style="rounded=1;whiteSpace=wrap;html=1;fontSize=9;fillColor#f4cccc;strokeColor#c5221f;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="1230" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge18" edge="1" parent="1" source="pinjamForm" target="pinjamAction">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- ULASAN SAYA FLOW -->
+        <mxCell id="ulasanSaya" value="Pilih: Ulasan Saya" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor#e8f8f5;strokeColor#16a085;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="500" y="1050" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="ulasanList" value="Tampil Ulasan Saya&#xa;GET /ulasan" style="rounded=1;whiteSpace=wrap;html=1;fontSize=9;fillColor#e8f8f5;strokeColor#16a085;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="1140" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge19" edge="1" parent="1" source="ulasanSaya" target="ulasanList">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="ulasanAction" value="Edit/Delete Ulasan&#xa;PUT/DELETE" style="rounded=1;whiteSpace=wrap;html=1;fontSize=9;fillColor#e8f8f5;strokeColor#16a085;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="1230" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge20" edge="1" parent="1" source="ulasanList" target="ulasanAction">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- BUKU FAVORIT FLOW -->
+        <mxCell id="bukuFavorit" value="Pilih: Buku Favorit" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor#d9d2e9;strokeColor#5b2c6f;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="650" y="1050" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="favoritList" value="Tampil Buku Favorit&#xa;GET /favorit" style="rounded=1;whiteSpace=wrap;html=1;fontSize=9;fillColor#d9d2e9;strokeColor#5b2c6f;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="1140" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge21" edge="1" parent="1" source="bukuFavorit" target="favoritList">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="favoritAction" value="Hapus dari Favorit&#xa;DELETE" style="rounded=1;whiteSpace=wrap;html=1;fontSize=9;fillColor#d9d2e9;strokeColor#5b2c6f;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="1230" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge22" edge="1" parent="1" source="favoritList" target="favoritAction">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- PENGATURAN FLOW -->
+        <mxCell id="pengaturan" value="Pilih: Pengaturan" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor#fef5e7;strokeColor#e67e22;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="800" y="1050" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="settingForm" value="Buka Form Edit Profil&#xa;GET /pengaturan" style="rounded=1;whiteSpace=wrap;html=1;fontSize=9;fillColor#fef5e7;strokeColor#e67e22;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="800" y="1140" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge23" edge="1" parent="1" source="pengaturan" target="settingForm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="settingAction" value="Update Profil&#xa;PUT /profil" style="rounded=1;whiteSpace=wrap;html=1;fontSize=9;fillColor#fef5e7;strokeColor#e67e22;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="800" y="1230" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge24" edge="1" parent="1" source="settingForm" target="settingAction">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- BACK TO MENU -->
+        <mxCell id="backMenu" value="Kembali ke Menu&#xa;Utama" style="rounded=1;whiteSpace=wrap;html=1;fontSize=9;fillColor#e1d5e7;strokeColor#9673a6;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="1330" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge25" edge="1" parent="1" source="bukuAction" target="backMenu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- LOGOUT -->
+        <mxCell id="logout" value="Klik Logout&#xa;POST /logout" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor#fadbd8;strokeColor#a93226;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="950" y="1050" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- END -->
+        <mxCell id="end" value="END: Session Berakhir" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fillColor#fff2cc;strokeColor#f39c12;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="950" y="1150" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge26" edge="1" parent="1" source="logout" target="end">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1010" y="1150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

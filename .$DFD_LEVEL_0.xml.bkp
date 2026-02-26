@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" version="20.0" type="device">
+  <diagram id="dfd_level_0" name="DFD LEVEL 0 - CONTEXT DIAGRAM">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        
+        <mxCell id="title" value="DFD LEVEL 0 - CONTEXT DIAGRAM&#xa;SISTEM INFORMASI PERPUSTAKAAN DIGITAL" style="text;html=1;fontSize=13;fontStyle=bold;align=center;fillColor#1565c0;strokeColor#0d47a1;strokeWidth=2;fontColor#ffffff;" parent="1" vertex="1">
+          <mxGeometry x="50" y="20" width="1500" height="50" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="ent_user" value="User&#xa;(Peminjam)" style="rectangle;whiteSpace=wrap;html=1;fontSize=11;fontStyle=bold;align=center;fillColor#c8e6c9;strokeColor#388e3c;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="50" y="150" width="120" height="100" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="ent_admin" value="Admin&#xa;(Pengelola)" style="rectangle;whiteSpace=wrap;html=1;fontSize=11;fontStyle=bold;align=center;fillColor#ffecb3;strokeColor#f57f17;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="50" y="400" width="120" height="100" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="ent_petugas" value="Petugas&#xa;(Verificator)" style="rectangle;whiteSpace=wrap;html=1;fontSize=11;fontStyle=bold;align=center;fillColor#bbdefb;strokeColor#1565c0;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="50" y="650" width="120" height="100" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="process_main" value="0.0&#xa;Sistem Perpustakaan&#xa;Digital" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontStyle=bold;align=center;fillColor#e3f2fd;strokeColor#1565c0;strokeWidth=3;" parent="1" vertex="1">
+          <mxGeometry x="550" y="300" width="160" height="160" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="ds_db" value="D1 - Database&#xa;(Users, Books, Loans)" style="rectangle;whiteSpace=wrap;html=1;fontSize=10;fontStyle=bold;align=center;fillColor#f5f5f5;strokeColor#616161;strokeWidth=2;dashed=1;" parent="1" vertex="1">
+          <mxGeometry x="1150" y="320" width="130" height="120" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="flow_user_in" edge="1" parent="1" source="ent_user" target="process_main">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="200"/>
+              <mxPoint x="550" y="340"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_u1" value="Login, Cari, Pinjam" style="text;html=1;fontSize=9;align=center;fillColor#c8e6c9;" parent="1" vertex="1">
+          <mxGeometry x="250" y="240" width="150" height="25" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="flow_user_out" edge="1" parent="1" source="process_main" target="ent_user">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="550" y="360"/>
+              <mxPoint x="170" y="310"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="flow_admin_in" edge="1" parent="1" source="ent_admin" target="process_main">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="450"/>
+              <mxPoint x="500" y="375"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="flow_admin_out" edge="1" parent="1" source="process_main" target="ent_admin">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="380"/>
+              <mxPoint x="170" y="480"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="flow_pet_in" edge="1" parent="1" source="ent_petugas" target="process_main">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="700"/>
+              <mxPoint x="500" y="410"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="flow_pet_out" edge="1" parent="1" source="process_main" target="ent_petugas">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="410"/>
+              <mxPoint x="170" y="730"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="flow_db_read" edge="1" parent="1" source="process_main" target="ds_db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="710" y="360"/>
+              <mxPoint x="1150" y="360"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="flow_db_write" edge="1" parent="1" source="ds_db" target="process_main">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1150" y="390"/>
+              <mxPoint x="710" y="390"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Modal Edit</title>
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal.show {
+            display: block;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <h1>Test Modal Edit</h1>
+    <button type="button" onclick="openEditBukuModal(1, 'Test Book', 'Test Author')">Click Edit</button>
+
+    <div id="editBukuModal" class="modal">
+        <div class="modal-content">
+            <h2>Edit Buku</h2>
+            <input type="text" id="editJudul" placeholder="Judul">
+            <button onclick="closeEditBukuModal()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        function openEditBukuModal(id, judul, pengarang) {
+            console.log('Function called with:', id, judul, pengarang);
+            console.log('Modal element:', document.getElementById('editBukuModal'));
+            document.getElementById('editJudul').value = judul;
+            var modal = document.getElementById('editBukuModal');
+            console.log('Current display:', window.getComputedStyle(modal).display);
+            modal.style.display = 'block';
+            console.log('After setting display block:', window.getComputedStyle(modal).display);
+        }
+
+        function closeEditBukuModal() {
+            document.getElementById('editBukuModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

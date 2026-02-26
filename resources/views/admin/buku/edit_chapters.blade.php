@@ -36,9 +36,21 @@
                 <h2>{{ $buku->judul }}</h2>
                 <p class="author">Oleh: {{ $buku->pengarang }}</p>
                 <p class="category">Kategori: {{ $buku->kategori?->nama ?? 'Uncategorized' }}</p>
-                <p class="total-chapters">Total Chapter: {{ $buku->chapters->count() }}</p>
+                <p class="total-chapters">Total Halaman: {{ $buku->chapters->count() }}</p>
+                @if($buku->chapters->count() > 0)
+                    <p class="total-chapters" style="color: #d4af37; font-weight: 600;">Halaman yang ada: <span style="color: #1a3a3a;">{{ $buku->chapters->sortBy('page_number')->pluck('page_number')->implode(', ') }}</span></p>
+                @endif
             </div>
         </div>
+
+        <!-- Quick Add Next Page Button -->
+        @if($nextPageNumber <= 10)
+            <div style="margin-bottom: 20px;">
+                <button class="btn-add-chapter" onclick="prepareNextPage({{ $nextPageNumber }})">
+                    <i class="fa-solid fa-arrow-right"></i> Tambah Halaman {{ $nextPageNumber }}
+                </button>
+            </div>
+        @endif
 
         <!-- Add New Chapter Button -->
         <div class="admin-actions">
@@ -72,16 +84,23 @@
 
         <!-- Add Chapter Form (Hidden by default) -->
         <div id="addChapterForm" class="chapter-form" style="display: none;">
-            <h3>Tambah Chapter Baru</h3>
+            <h3>Tambah Halaman Baru</h3>
             <form action="{{ route('admin.chapter.store', $buku->id) }}" method="POST">
                 @csrf
                 <div class="form-group">
-                    <label for="page_number">Nomor Chapter/Halaman:</label>
-                    <input type="number" id="page_number" name="page_number" required min="1" class="form-control">
+                    <label for="page_number">Nomor Halaman:</label>
+                    <input type="number" id="page_number" name="page_number" required min="1" max="50" class="form-control" placeholder="Nomor halaman (misalnya: {{ $nextPageNumber }})">
+                    <small style="color: #666; margin-top: 5px; display: block;">
+                        @if($maxPageNumber > 0)
+                            Halaman berikutnya yang disarankan: <strong>{{ $nextPageNumber }}</strong>
+                        @else
+                            Mulai dari halaman 1
+                        @endif
+                    </small>
                 </div>
                 <div class="form-group">
-                    <label for="content">Konten:</label>
-                    <textarea id="content" name="content" required rows="10" class="form-control" placeholder="Tulis konten chapter di sini..."></textarea>
+                    <label for="content">Konten Halaman:</label>
+                    <textarea id="content" name="content" required rows="10" class="form-control" placeholder="Tulis konten halaman di sini..."></textarea>
                 </div>
                 <div class="form-actions">
                     <button type="submit" class="btn-save"><i class="fa-solid fa-check"></i> Simpan</button>
@@ -92,12 +111,12 @@
 
         <!-- Chapters List -->
         <div class="chapters-list">
-            <h3>Daftar Chapter</h3>
+            <h3>Daftar Halaman</h3>
             @if($buku->chapters->count() > 0)
                 @foreach($buku->chapters->sortBy('page_number') as $chapter)
                     <div class="chapter-item">
                         <div class="chapter-header">
-                            <h4>Chapter {{ $chapter->page_number }}</h4>
+                            <h4><i class="fa-solid fa-file-text"></i> Halaman {{ $chapter->page_number }}</h4>
                             <div class="chapter-actions">
                                 <button class="btn-edit" onclick="toggleEditForm({{ $chapter->id }})">
                                     <i class="fa-solid fa-edit"></i> Edit
@@ -105,7 +124,7 @@
                                 <form action="{{ route('admin.chapter.delete', $chapter->id) }}" method="POST" style="display: inline; margin: 0;">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn-delete" onclick="return confirm('Hapus chapter ini?')">
+                                    <button type="submit" class="btn-delete" onclick="return confirm('Hapus halaman ini?')">
                                         <i class="fa-solid fa-trash"></i> Hapus
                                     </button>
                                 </form>
@@ -123,7 +142,7 @@
                                 @csrf
                                 @method('PUT')
                                 <div class="form-group">
-                                    <label for="content_{{ $chapter->id }}">Konten:</label>
+                                    <label for="content_{{ $chapter->id }}">Konten Halaman {{ $chapter->page_number }}:</label>
                                     <textarea id="content_{{ $chapter->id }}" name="content" required rows="10" class="form-control">{{ $chapter->content }}</textarea>
                                 </div>
                                 <div class="form-actions">
@@ -135,7 +154,7 @@
                     </div>
                 @endforeach
             @else
-                <p class="no-chapters">Belum ada chapter untuk buku ini.</p>
+                <p class="no-chapters">Belum ada halaman untuk buku ini. Gunakan tombol "Tambah Halaman 1" untuk memulai.</p>
             @endif
         </div>
     </div>
@@ -518,6 +537,24 @@
     function toggleEditForm(chapterId) {
         const form = document.getElementById('editForm' + chapterId);
         form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function prepareNextPage(pageNumber) {
+        // Scroll to form
+        const addForm = document.getElementById('addChapterForm');
+        addForm.style.display = 'block';
+        
+        // Auto-fill page number
+        document.getElementById('page_number').value = pageNumber;
+        
+        // Clear content
+        document.getElementById('content').value = '';
+        
+        // Focus on content area
+        document.getElementById('content').focus();
+        
+        // Scroll to form
+        addForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 </script>
 @endsection

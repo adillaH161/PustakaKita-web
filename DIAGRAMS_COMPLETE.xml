@@ -1,0 +1,690 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.0.0 Chrome/120.0.6039.179 Electron/29.0.0 Safari/537.36" version="24.0.0">
+  <diagram id="diagram_usecase" name="1. USE CASE DIAGRAM">
+    <mxGraphModel dx="923" dy="679" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="usecase_title" parent="1" style="text;html=1;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;" value="USE CASE DIAGRAM - Sistem Peminjaman Buku Digital" vertex="1">
+          <mxGeometry height="40" width="1300" x="50" y="10" as="geometry" />
+        </mxCell>
+        
+        <!-- System Boundary -->
+        <mxCell id="system_boundary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;strokeWidth=2;dashed=0;fillColor=none;strokeColor=#000;align=center;" value="Sistem Peminjaman Buku Digital" vertex="1">
+          <mxGeometry height="750" width="900" x="200" y="100" as="geometry" />
+        </mxCell>
+        
+        <!-- Actors -->
+        <mxCell id="actor_user" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fontSize=12;outlineConnect=0;" vertex="1">
+          <mxGeometry height="60" width="30" x="80" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_user_label" parent="1" style="text;html=1;fontSize=12;align=center;" value="👤 USER" vertex="1">
+          <mxGeometry height="30" width="80" x="50" y="410" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="actor_admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fontSize=12;outlineConnect=0;" vertex="1">
+          <mxGeometry height="60" width="30" x="1310" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_admin_label" parent="1" style="text;html=1;fontSize=12;align=center;" value="👨‍💼 ADMIN" vertex="1">
+          <mxGeometry height="30" width="80" x="1280" y="310" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="actor_petugas" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fontSize=12;outlineConnect=0;" vertex="1">
+          <mxGeometry height="60" width="30" x="1310" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_petugas_label" parent="1" style="text;html=1;fontSize=12;align=center;" value="👨‍💻 PETUGAS" vertex="1">
+          <mxGeometry height="30" width="80" x="1280" y="610" as="geometry" />
+        </mxCell>
+        
+        <!-- USER Use Cases -->
+        <mxCell id="uc_browse" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#c8e6c9;strokeColor=#2e7d32;" vertex="1">
+          <mxGeometry height="50" width="120" x="280" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_browse_label" parent="1" style="text;html=1;fontSize=11;align=center;" value="📚 Lihat Daftar Buku" vertex="1">
+          <mxGeometry height="30" width="120" x="280" y="140" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_favorite" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#c8e6c9;strokeColor=#2e7d32;" vertex="1">
+          <mxGeometry height="50" width="120" x="430" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_favorite_label" parent="1" style="text;html=1;fontSize=11;align=center;" value="❤️ Tambah Favorit" vertex="1">
+          <mxGeometry height="30" width="120" x="430" y="140" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_borrow" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#c8e6c9;strokeColor=#2e7d32;" vertex="1">
+          <mxGeometry height="50" width="120" x="580" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_borrow_label" parent="1" style="text;html=1;fontSize=11;align=center;" value="🔖 Pinjam Buku" vertex="1">
+          <mxGeometry height="30" width="120" x="580" y="140" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_history" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#c8e6c9;strokeColor:#2e7d32;" vertex="1">
+          <mxGeometry height="50" width="130" x="270" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_history_label" parent="1" style="text;html=1;fontSize=11;align=center;" value="📖 Lihat Riwayat" vertex="1">
+          <mxGeometry height="30" width="130" x="270" y="260" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_code" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#c8e6c9;strokeColor=#2e7d32;" vertex="1">
+          <mxGeometry height="50" width="120" x="430" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_code_label" parent="1" style="text;html=1;fontSize=11;align=center;" value="📋 Lihat Kode" vertex="1">
+          <mxGeometry height="30" width="120" x="430" y="260" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_countdown" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#c8e6c9;strokeColor=#2e7d32;" vertex="1">
+          <mxGeometry height="50" width="120" x="580" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_countdown_label" parent="1" style="text;html=1;fontSize=11;align=center;" value="⏱️ Countdown" vertex="1">
+          <mxGeometry height="30" width="120" x="580" y="260" as="geometry" />
+        </mxCell>
+        
+        <!-- ADMIN Use Cases -->
+        <mxCell id="uc_approve" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#fff9c4;strokeColor=#f57f17;" vertex="1">
+          <mxGeometry height="50" width="120" x="720" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_approve_label" parent="1" style="text;html=1;fontSize=11;align=center;" value="✅ Approve" vertex="1">
+          <mxGeometry height="30" width="120" x="720" y="130" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_reject" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#fff9c4;strokeColor=#f57f17;" vertex="1">
+          <mxGeometry height="50" width="120" x="870" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_reject_label" parent="1" style="text;html=1;fontSize=11;align=center;" value="❌ Reject" vertex="1">
+          <mxGeometry height="30" width="120" x="870" y="130" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_process_return" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#fff9c4;strokeColor:#f57f17;" vertex="1">
+          <mxGeometry height="50" width="130" x="712" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_process_return_label" parent="1" style="text;html=1;fontSize=11;align=center;" value="🔄 Proses Return" vertex="1">
+          <mxGeometry height="30" width="130" x="712" y="230" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_fine" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#fff9c4;strokeColor=#f57f17;" vertex="1">
+          <mxGeometry height="50" width="120" x="870" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_fine_label" parent="1" style="text;html=1;fontSize=11;align=center;" value="💰 Hitung Denda" vertex="1">
+          <mxGeometry height="30" width="120" x="870" y="230" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_manage_book" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#fff9c4;strokeColor:#f57f17;" vertex="1">
+          <mxGeometry height="50" width="120" x="720" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_manage_book_label" parent="1" style="text;html=1;fontSize=11;align=center;" value="📚 Kelola Buku" vertex="1">
+          <mxGeometry height="30" width="120" x="720" y="330" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_manage_user" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#fff9c4;strokeColor:#f57f17;" vertex="1">
+          <mxGeometry height="50" width="120" x="870" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_manage_user_label" parent="1" style="text;html=1;fontSize=11;align=center;" value="👥 Kelola User" vertex="1">
+          <mxGeometry height="30" width="120" x="870" y="330" as="geometry" />
+        </mxCell>
+        
+        <!-- PETUGAS Use Cases -->
+        <mxCell id="uc_return" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#f8bbd0;strokeColor=#c2185b;" vertex="1">
+          <mxGeometry height="50" width="130" x="710" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_return_label" parent="1" style="text;html=1;fontSize=11;align=center;" value="🔄 Proses Return" vertex="1">
+          <mxGeometry height="30" width="130" x="710" y="490" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_input_fine" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#f8bbd0;strokeColor=#c2185b;" vertex="1">
+          <mxGeometry height="50" width="120" x="870" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_input_fine_label" parent="1" style="text;html=1;fontSize=11;align=center;" value="💰 Input Denda" vertex="1">
+          <mxGeometry height="30" width="120" x="870" y="490" as="geometry" />
+        </mxCell>
+        
+        <!-- Connection lines -->
+        <mxCell id="conn1" parent="1" edge="1" source="actor_user" target="uc_browse">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn2" parent="1" edge="1" source="actor_user" target="uc_favorite">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn3" parent="1" edge="1" source="actor_user" target="uc_borrow">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn4" parent="1" edge="1" source="actor_user" target="uc_history">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn5" parent="1" edge="1" source="actor_user" target="uc_code">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn6" parent="1" edge="1" source="actor_user" target="uc_countdown">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn7" parent="1" edge="1" source="actor_admin" target="uc_approve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn8" parent="1" edge="1" source="actor_admin" target="uc_reject">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn9" parent="1" edge="1" source="actor_admin" target="uc_process_return">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn10" parent="1" edge="1" source="actor_admin" target="uc_fine">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn11" parent="1" edge="1" source="actor_admin" target="uc_manage_book">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn12" parent="1" edge="1" source="actor_admin" target="uc_manage_user">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn13" parent="1" edge="1" source="actor_petugas" target="uc_return">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn14" parent="1" edge="1" source="actor_petugas" target="uc_input_fine">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  
+  <diagram id="diagram_erd" name="2. ERD DATABASE">
+    <mxGraphModel dx="923" dy="679" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <mxCell id="erd_title" parent="1" style="text;html=1;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;" value="DATABASE ERD - Sistem Peminjaman Buku" vertex="1">
+          <mxGeometry height="40" width="1300" x="50" y="10" as="geometry" />
+        </mxCell>
+        
+        <!-- USERS Table -->
+        <mxCell id="users_tbl" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#d4e6f1;strokeColor=#2980b9;strokeWidth=2;align=left;" value="USERS&#xa;────────────────────────&#xa;[PK] id&#xa;name&#xa;email (UNIQUE)&#xa;password&#xa;phone&#xa;role (user|admin|petugas)&#xa;email_verified_at&#xa;created_at" vertex="1">
+          <mxGeometry height="200" width="200" x="50" y="100" as="geometry" />
+        </mxCell>
+        
+        <!-- BUKU Table -->
+        <mxCell id="buku_tbl" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#fff2cc;strokeColor=#f39c12;strokeWidth=2;align=left;" value="BUKU&#xa;────────────────────────&#xa;[PK] id&#xa;[FK] kategori_id&#xa;judul&#xa;pengarang&#xa;deskripsi&#xa;tahun_terbit&#xa;file_pdf&#xa;created_at" vertex="1">
+          <mxGeometry height="180" width="200" x="350" y="100" as="geometry" />
+        </mxCell>
+        
+        <!-- KATEGORI Table -->
+        <mxCell id="kategori_tbl" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#e8f8f5;strokeColor=#16a085;strokeWidth=2;align=left;" value="KATEGORI&#xa;────────────────────────&#xa;[PK] id&#xa;nama&#xa;deskripsi&#xa;foto&#xa;created_at" vertex="1">
+          <mxGeometry height="160" width="200" x="650" y="100" as="geometry" />
+        </mxCell>
+        
+        <!-- PEMINJAMAN Table (CORE) -->
+        <mxCell id="peminjaman_tbl" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#f4cccc;strokeColor=#c5221f;strokeWidth=3;align=left;" value="PEMINJAMAN ⭐&#xa;────────────────────────&#xa;[PK] id&#xa;[FK] user_id&#xa;[FK] buku_id&#xa;tanggal_pinjam&#xa;tanggal_kembali&#xa;status (menunggu|dipinjam|&#xa;dikembalikan|ditolak)&#xa;denda (DECIMAL)&#xa;kode (VARCHAR)&#xa;created_at" vertex="1">
+          <mxGeometry height="220" width="220" x="950" y="100" as="geometry" />
+        </mxCell>
+        
+        <!-- ULASAN Table -->
+        <mxCell id="ulasan_tbl" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#d9d2e9;strokeColor=#5b2c6f;strokeWidth=2;align=left;" value="ULASAN&#xa;────────────────────────&#xa;[PK] id&#xa;[FK] buku_id&#xa;[FK] user_id&#xa;rating (1-5)&#xa;text&#xa;likes_count&#xa;[FK] parent_id&#xa;created_at" vertex="1">
+          <mxGeometry height="180" width="200" x="200" y="400" as="geometry" />
+        </mxCell>
+        
+        <!-- KATEGORI_FAVORIT Table -->
+        <mxCell id="kategori_fav_tbl" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#e8daef;strokeColor=#7d3c98;strokeWidth=2;align=left;" value="KATEGORI_FAVORIT&#xa;────────────────────────&#xa;[PK] id&#xa;[FK] user_id&#xa;[FK] kategori_id&#xa;created_at" vertex="1">
+          <mxGeometry height="120" width="200" x="500" y="420" as="geometry" />
+        </mxCell>
+        
+        <!-- LIKE_ULASAN Table -->
+        <mxCell id="like_ulasan_tbl" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#fef5e7;strokeColor=#e67e22;strokeWidth=2;align=left;" value="LIKE_ULASAN&#xa;────────────────────────&#xa;[PK] id&#xa;[FK] ulasan_id&#xa;[FK] user_id&#xa;created_at" vertex="1">
+          <mxGeometry height="120" width="200" x="800" y="420" as="geometry" />
+        </mxCell>
+        
+        <!-- Relationships Lines -->
+        <mxCell id="rel_user_peminjaman" edge="1" parent="1" source="users_tbl" target="peminjaman_tbl" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" parent="1" style="text;html=1;fontSize=9;align=center;fillColor=#ffffff;strokeColor=none;" value="1:N" vertex="1">
+          <mxGeometry height="20" width="30" x="550" y="180" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="rel_buku_peminjaman" edge="1" parent="1" source="buku_tbl" target="peminjaman_tbl" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="rel_kategori_buku" edge="1" parent="1" source="kategori_tbl" target="buku_tbl" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="rel_user_ulasan" edge="1" parent="1" source="users_tbl" target="ulasan_tbl" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="rel_buku_ulasan" edge="1" parent="1" source="buku_tbl" target="ulasan_tbl" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="rel_user_fav" edge="1" parent="1" source="users_tbl" target="kategori_fav_tbl" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="rel_kategori_fav" edge="1" parent="1" source="kategori_tbl" target="kategori_fav_tbl" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="rel_ulasan_like" edge="1" parent="1" source="ulasan_tbl" target="like_ulasan_tbl" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="rel_user_like" edge="1" parent="1" source="users_tbl" target="like_ulasan_tbl" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Legend -->
+        <mxCell id="legend" parent="1" style="text;html=1;fontSize=11;align=left;" value="[PK] = Primary Key | [FK] = Foreign Key | ⭐ = Core Table" vertex="1">
+          <mxGeometry height="30" width="600" x="50" y="700" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  
+  <diagram id="diagram_flowchart_user" name="3. FLOWCHART USER">
+    <mxGraphModel dx="923" dy="679" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1200" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <mxCell id="fc_title" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=center;" value="FLOWCHART USER - Peminjaman Buku" vertex="1">
+          <mxGeometry height="30" width="400" x="500" y="10" as="geometry" />
+        </mxCell>
+        
+        <!-- Start -->
+        <mxCell id="fc_start" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#90EE90;strokeColor=#2e7d32;strokeWidth=2;" vertex="1">
+          <mxGeometry height="60" width="120" x="640" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="fc_start_text" parent="1" style="text;html=1;fontSize=11;align=center;verticalAlign=middle;" value="START\n👤 User" vertex="1">
+          <mxGeometry height="60" width="120" x="640" y="60" as="geometry" />
+        </mxCell>
+        
+        <!-- Browse Books -->
+        <mxCell id="fc_browse" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#87CEEB;strokeColor=#0277bd;" vertex="1">
+          <mxGeometry height="50" width="120" x="640" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="fc_browse_text" parent="1" style="text;html=1;fontSize=10;align=center;verticalAlign=middle;" value="📚 Browse Buku" vertex="1">
+          <mxGeometry height="50" width="120" x="640" y="150" as="geometry" />
+        </mxCell>
+        
+        <!-- Decision: Pilih Buku -->
+        <mxCell id="fc_pilih_buku" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFD700;strokeColor=#f57f17;" vertex="1">
+          <mxGeometry height="70" width="100" x="630" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="fc_pilih_buku_text" parent="1" style="text;html=1;fontSize=10;align=center;verticalAlign=middle;" value="Pilih\nBuku?" vertex="1">
+          <mxGeometry height="70" width="100" x="630" y="240" as="geometry" />
+        </mxCell>
+        
+        <!-- Detail Buku -->
+        <mxCell id="fc_detail" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#87CEEB;strokeColor=#0277bd;" vertex="1">
+          <mxGeometry height="50" width="120" x="640" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="fc_detail_text" parent="1" style="text;html=1;fontSize=10;align=center;verticalAlign=middle;" value="📖 Detail Buku" vertex="1">
+          <mxGeometry height="50" width="120" x="640" y="350" as="geometry" />
+        </mxCell>
+        
+        <!-- Decision: Ingin Pinjam -->
+        <mxCell id="fc_ingin_pinjam" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFD700;strokeColor:#f57f17;" vertex="1">
+          <mxGeometry height="70" width="100" x="630" y="440" as="geometry" />
+        </mxCell>
+        
+        <!-- Modal Peminjaman -->
+        <mxCell id="fc_modal" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#87CEEB;strokeColor:#0277bd;" vertex="1">
+          <mxGeometry height="50" width="130" x="635" y="560" as="geometry" />
+        </mxCell>
+        
+        <!-- Select Duration -->
+        <mxCell id="fc_duration" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#87CEEB;strokeColor:#0277bd;" vertex="1">
+          <mxGeometry height="50" width="130" x="635" y="650" as="geometry" />
+        </mxCell>
+        
+        <!-- Submit -->
+        <mxCell id="fc_submit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#90EE90;strokeColor=#2e7d32;" vertex="1">
+          <mxGeometry height="50" width="120" x="640" y="750" as="geometry" />
+        </mxCell>
+        
+        <!-- Success -->
+        <mxCell id="fc_success" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#90EE90;strokeColor=#2e7d32;" vertex="1">
+          <mxGeometry height="50" width="120" x="640" y="850" as="geometry" />
+        </mxCell>
+        
+        <!-- Status: Menunggu -->
+        <mxCell id="fc_menunggu" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFD700;strokeColor=#f57f17;" vertex="1">
+          <mxGeometry height="50" width="140" x="630" y="940" as="geometry" />
+        </mxCell>
+        
+        <!-- Tunggu Admin -->
+        <mxCell id="fc_tunggu_admin" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFD700;strokeColor:#f57f17;" vertex="1">
+          <mxGeometry height="50" width="140" x="630" y="1020" as="geometry" />
+        </mxCell>
+        
+        <!-- Connector lines -->
+        <mxCell id="fc_conn1" edge="1" parent="1" source="fc_start" target="fc_browse">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fc_conn2" edge="1" parent="1" source="fc_browse" target="fc_pilih_buku">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fc_conn3" edge="1" parent="1" source="fc_pilih_buku" target="fc_detail">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+          <mxCell id="fc_label_ya" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;" value="Ya" vertex="1" parent="fc_conn3" />
+        </mxCell>
+        
+        <mxCell id="fc_conn3b" edge="1" parent="1" source="fc_pilih_buku" target="fc_browse">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="580" y="275" />
+              <mxPoint x="580" y="175" />
+            </Array>
+          </mxGeometry>
+          <mxCell id="fc_label_tidak" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;" value="Tidak" vertex="1" parent="fc_conn3b" />
+        </mxCell>
+        
+        <mxCell id="fc_conn4" edge="1" parent="1" source="fc_detail" target="fc_ingin_pinjam">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fc_conn5" edge="1" parent="1" source="fc_ingin_pinjam" target="fc_modal">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="sourcePoint" x="680" y="510" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="fc_conn6" edge="1" parent="1" source="fc_ingin_pinjam" target="fc_browse">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="580" y="475" />
+              <mxPoint x="580" y="175" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="fc_conn7" edge="1" parent="1" source="fc_modal" target="fc_duration">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fc_conn8" edge="1" parent="1" source="fc_duration" target="fc_submit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fc_conn9" edge="1" parent="1" source="fc_submit" target="fc_success">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fc_conn10" edge="1" parent="1" source="fc_success" target="fc_menunggu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fc_conn11" edge="1" parent="1" source="fc_menunggu" target="fc_tunggu_admin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+  
+  <diagram id="diagram_flowchart_admin" name="4. FLOWCHART ADMIN">
+    <mxGraphModel dx="923" dy="679" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <mxCell id="fa_title" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=center;" value="FLOWCHART ADMIN - Approval &amp; Pengembalian" vertex="1">
+          <mxGeometry height="30" width="500" x="450" y="10" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fa_start" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFD700;strokeColor=#f57f17;strokeWidth=2;" vertex="1">
+          <mxGeometry height="50" width="100" x="650" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="fa_start_text" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;" value="START\n👨‍💼 Admin" vertex="1">
+          <mxGeometry height="50" width="100" x="650" y="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fa_dashboard" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFD700;strokeColor:#f57f17;" vertex="1">
+          <mxGeometry height="50" width="120" x="640" y="140" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fa_list" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFD700;strokeColor:#f57f17;" vertex="1">
+          <mxGeometry height="50" width="120" x="640" y="230" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fa_filter" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFD700;strokeColor:#f57f17;" vertex="1">
+          <mxGeometry height="70" width="100" x="630" y="320" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fa_detail" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#87CEEB;strokeColor=#0277bd;" vertex="1">
+          <mxGeometry height="50" width="120" x="640" y="440" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fa_review" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFD700;strokeColor:#f57f17;" vertex="1">
+          <mxGeometry height="70" width="100" x="630" y="530" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fa_approve" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#90EE90;strokeColor:#2e7d32;strokeWidth=2;" vertex="1">
+          <mxGeometry height="50" width="100" x="520" y="640" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fa_reject" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF6B6B;strokeColor=#c5221f;strokeWidth=2;" vertex="1">
+          <mxGeometry height="50" width="100" x="740" y="640" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fa_generate" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#90EE90;strokeColor:#2e7d32;" vertex="1">
+          <mxGeometry height="50" width="120" x="500" y="730" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fa_update" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#90EE90;strokeColor=#2e7d32;" vertex="1">
+          <mxGeometry height="50" width="120" x="640" y="820" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fa_end" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor:#90EE90;strokeColor=#2e7d32;strokeWidth=2;" vertex="1">
+          <mxGeometry height="50" width="100" x="650" y="920" as="geometry" />
+        </mxCell>
+        
+        <!-- Connector lines -->
+        <mxCell id="fa_c1" edge="1" parent="1" source="fa_start" target="fa_dashboard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fa_c2" edge="1" parent="1" source="fa_dashboard" target="fa_list">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fa_c3" edge="1" parent="1" source="fa_list" target="fa_filter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fa_c4" edge="1" parent="1" source="fa_filter" target="fa_detail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fa_c5" edge="1" parent="1" source="fa_detail" target="fa_review">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fa_c6" edge="1" parent="1" source="fa_review" target="fa_approve">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="sourcePoint" x="630" y="600" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="fa_c7" edge="1" parent="1" source="fa_review" target="fa_reject">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="sourcePoint" x="680" y="600" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="fa_c8" edge="1" parent="1" source="fa_approve" target="fa_generate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fa_c9" edge="1" parent="1" source="fa_generate" target="fa_update">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="760" />
+              <mxPoint x="700" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="fa_c10" edge="1" parent="1" source="fa_reject" target="fa_update">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="790" y="760" />
+              <mxPoint x="700" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="fa_c11" edge="1" parent="1" source="fa_update" target="fa_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  
+  <diagram id="diagram_dfd" name="5. DFD (Data Flow Diagram)">
+    <mxGraphModel dx="923" dy="679" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <mxCell id="dfd_title" parent="1" style="text;html=1;fontSize=18;fontStyle=1;align=center;" value="DFD LEVEL 0 &amp; LEVEL 1 - Data Flow Diagram" vertex="1">
+          <mxGeometry height="30" width="600" x="400" y="10" as="geometry" />
+        </mxCell>
+        
+        <!-- Level 0 Section Title -->
+        <mxCell id="dfd_l0_title" parent="1" style="text;html=1;fontSize=14;fontStyle=1;align=left;" value="LEVEL 0 - Context Diagram" vertex="1">
+          <mxGeometry height="25" width="300" x="50" y="60" as="geometry" />
+        </mxCell>
+        
+        <!-- External Entities -->
+        <mxCell id="dfd_user" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d4edda;strokeColor=#2e7d32;strokeWidth=2;" vertex="1">
+          <mxGeometry height="50" width="100" x="80" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="dfd_admin" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3cd;strokeColor=#f57f17;strokeWidth=2;" vertex="1">
+          <mxGeometry height="50" width="100" x="80" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="dfd_petugas" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8d7da;strokeColor=#c5221f;strokeWidth=2;" vertex="1">
+          <mxGeometry height="50" width="100" x="80" y="310" as="geometry" />
+        </mxCell>
+        
+        <!-- System -->
+        <mxCell id="dfd_system" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3f2fd;strokeColor=#1976d2;strokeWidth=3;" vertex="1">
+          <mxGeometry height="100" width="150" x="350" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="dfd_system_text" parent="1" style="text;html=1;fontSize=11;align=center;verticalAlign=middle;fontStyle=1;" value="🖥️ SISTEM\nPeminjaman\nBuku\nDIGITAL" vertex="1">
+          <mxGeometry height="100" width="150" x="350" y="180" as="geometry" />
+        </mxCell>
+        
+        <!-- Database -->
+        <mxCell id="dfd_db" parent="1" style="round=1;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#7b1fa2;strokeWidth=2;shape=cylinder;" vertex="1">
+          <mxGeometry height="80" width="120" x="650" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="dfd_db_text" parent="1" style="text;html=1;fontSize=11;align=center;verticalAlign=middle;" value="💾\nDATABASE" vertex="1">
+          <mxGeometry height="80" width="120" x="650" y="200" as="geometry" />
+        </mxCell>
+        
+        <!-- Data flows -->
+        <mxCell id="dfd_flow1" edge="1" parent="1" source="dfd_user" target="dfd_system" style="edgeStyle=orthogonalEdgeStyle;curved=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dfd_f1_label" parent="1" style="text;html=1;fontSize=9;align=center;fillColor=#ffffff;strokeColor=none;" value="Request\nPeminjaman" vertex="1">
+          <mxGeometry height="25" width="60" x="200" y="145" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="dfd_flow2" edge="1" parent="1" source="dfd_admin" target="dfd_system" style="edgeStyle=orthogonalEdgeStyle;curved=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="dfd_flow3" edge="1" parent="1" source="dfd_petugas" target="dfd_system" style="edgeStyle=orthogonalEdgeStyle;curved=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="dfd_flow4" edge="1" parent="1" source="dfd_system" target="dfd_user" style="edgeStyle=orthogonalEdgeStyle;curved=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="280" y="155" />
+              <mxPoint x="280" y="155" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="dfd_flow5" edge="1" parent="1" source="dfd_system" target="dfd_db" style="edgeStyle=orthogonalEdgeStyle;curved=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="dfd_flow6" edge="1" parent="1" source="dfd_db" target="dfd_system" style="edgeStyle=orthogonalEdgeStyle;curved=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="570" y="240" />
+              <mxPoint x="570" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Level 1 Title -->
+        <mxCell id="dfd_l1_title" parent="1" style="text;html=1;fontSize=14;fontStyle=1;align=left;" value="LEVEL 1 - Process Detail" vertex="1">
+          <mxGeometry height="25" width="300" x="50" y="450" as="geometry" />
+        </mxCell>
+        
+        <!-- Processes -->
+        <mxCell id="dfd_p1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff3cd;strokeColor=#f57f17;strokeWidth=2;" vertex="1">
+          <mxGeometry height="60" width="100" x="150" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="dfd_p1_text" parent="1" style="text;html=1;fontSize=10;align=center;verticalAlign=middle;" value="P1.0\nAuth &amp;\nLogin" vertex="1">
+          <mxGeometry height="60" width="100" x="150" y="520" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="dfd_p2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff3cd;strokeColor:#f57f17;strokeWidth=2;" vertex="1">
+          <mxGeometry height="60" width="120" x="340" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="dfd_p2_text" parent="1" style="text;html=1;fontSize=10;align=center;verticalAlign=middle;" value="P2.0\nManajemen\nPeminjaman" vertex="1">
+          <mxGeometry height="60" width="120" x="340" y="520" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="dfd_p3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff3cd;strokeColor:#f57f17;strokeWidth=2;" vertex="1">
+          <mxGeometry height="60" width="120" x="530" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="dfd_p3_text" parent="1" style="text;html=1;fontSize=10;align=center;verticalAlign=middle;" value="P3.0\nManajemen\nReturn" vertex="1">
+          <mxGeometry height="60" width="120" x="530" y="520" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="dfd_p4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff3cd;strokeColor:#f57f17;strokeWidth=2;" vertex="1">
+          <mxGeometry height="60" width="120" x="720" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="dfd_p4_text" parent="1" style="text;html=1;fontSize=10;align=center;verticalAlign=middle;" value="P4.0\nGenerate\nKode" vertex="1">
+          <mxGeometry height="60" width="120" x="720" y="520" as="geometry" />
+        </mxCell>
+        
+        <!-- Data Stores -->
+        <mxCell id="dfd_d1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#7b1fa2;strokeWidth=1.5;dashed=0;" vertex="1">
+          <mxGeometry height="40" width="100" x="150" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="dfd_d1_text" parent="1" style="text;html=1;fontSize=10;align=center;verticalAlign=middle;" value="D1: USERS" vertex="1">
+          <mxGeometry height="40" width="100" x="150" y="650" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="dfd_d2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#7b1fa2;strokeWidth=1.5;" vertex="1">
+          <mxGeometry height="40" width="110" x="330" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="dfd_d2_text" parent="1" style="text;html=1;fontSize=10;align=center;verticalAlign=middle;" value="D2: PEMINJAMAN" vertex="1">
+          <mxGeometry height="40" width="110" x="330" y="650" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="dfd_d3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor:#f3e5f5;strokeColor:#7b1fa2;strokeWidth=1.5;" vertex="1">
+          <mxGeometry height="40" width="100" x="520" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="dfd_d3_text" parent="1" style="text;html=1;fontSize=10;align=center;verticalAlign=middle;" value="D3: BUKU" vertex="1">
+          <mxGeometry height="40" width="100" x="520" y="650" as="geometry" />
+        </mxCell>
+        
+        <!-- Legend -->
+        <mxCell id="dfd_legend" parent="1" style="text;html=1;fontSize=10;align=left;" value="─→ Data Flow | ┌─┐ Process | [===] Data Store | PERSON External Entity" vertex="1">
+          <mxGeometry height="25" width="500" x="50" y="800" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
